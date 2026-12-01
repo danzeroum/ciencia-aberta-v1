@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "id": "escolhas-no-mercado",
+  "title": "Na prática: como escolher melhor no mercado",
+  "area": "consumo",
+  "source": {
+    "work_type": "guia_oficial",
+    "work_title": "Guia Alimentar para a População Brasileira (2ª ed., 2014)",
+    "author": "Ministério da Saúde",
+    "institution": "Ministério da Saúde",
+    "year": 2014,
+    "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf",
+    "doi": null,
+    "verified": false
+  },
+  "pedagogy": {
+    "macro_hook": "Você já acha a lupa e sabe o que o excesso faz no corpo. Falta a parte prática: escolher melhor no mercado, sem neura e sem culpa.",
+    "micro_metaphor": "Três ferramentas de bolso: comparar alertas entre produtos parecidos, desconfiar da frase bonita da frente e seguir a regra de ouro do Guia Alimentar com trocas simples.",
+    "macro_impact": "Fecha a série (achar, entender, escolher): conhecimento vira ferramenta na mão de quem compra.",
+    "target_duration_sec": 70
+  },
+  "review": {
+    "status": "draft",
+    "reviewers": [],
+    "history": [
+      {
+        "date": "2026-12-01",
+        "status": "draft",
+        "note": "Parte 3 da série da Lupa (depois de lupa-rotulagem-frontal e excesso-no-corpo)."
+      }
+    ]
+  },
+  "fact_check": [
+    {
+      "claim": "Entre produtos da mesma categoria, a lupa permite comparar: um pode ter alerta para mais nutrientes que outro.",
+      "evidence": "RDC 429/2020 e IN 75/2020 (a lupa indica, por 100 g ou 100 mL, quais nutrientes passam do limite). Ver fact_check de lupa-rotulagem-frontal.",
+      "status": "pending"
+    },
+    {
+      "claim": "Uma única lupa pode listar até três nutrientes (açúcar adicionado, gordura saturada, sódio).",
+      "evidence": "IN 75/2020, Anexo XVII (modelos).",
+      "status": "pending"
+    },
+    {
+      "claim": "Termos como 'fit' ou 'natural' na frente da embalagem não substituem a leitura da lupa e da lista de ingredientes.",
+      "evidence": "Orientação editorial apoiada no Guia Alimentar (cap. 5, 'publicidade de alimentos'). Conferir trecho exato.",
+      "status": "pending"
+    },
+    {
+      "claim": "Regra de ouro do Guia Alimentar: prefira sempre alimentos in natura ou minimamente processados e preparações culinárias a alimentos ultraprocessados.",
+      "evidence": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf (capítulo 'A regra de ouro').",
+      "status": "pending"
+    },
+    {
+      "claim": "O Guia recomenda usar sal, açúcar, óleos e gorduras em pequenas quantidades ao temperar e cozinhar, e evitar ultraprocessados como bebidas adoçadas e temperos prontos.",
+      "evidence": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf ('Dez passos para uma alimentação adequada e saudável', passos 2 e 4). Conferir exemplos citados.",
+      "status": "pending"
+    },
+    {
+      "claim": "Água é a bebida recomendada para matar a sede no lugar de bebidas adoçadas.",
+      "evidence": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf (conferir passagem sobre água e refrigerantes).",
+      "status": "pending"
+    }
+  ],
+  "production": {
+    "ai_generated_media": true,
+    "captions_required": true
+  },
+  "created_at": "2026-12-01T20:00:00-03:00",
+  "updated_at": "2026-12-01T20:00:00-03:00"
+}
