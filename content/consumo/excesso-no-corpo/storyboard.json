@@ -1,0 +1,533 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "excesso-no-corpo",
+  "aspect_ratio": "9:16",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "act": "macro_open",
+      "duration_sec": 10,
+      "narration": "Lembra da lupa preta, ALTO EM? Ela não está ali à toa. Açúcar, gordura e sal não são vilões: o problema é o excesso, todo dia, por anos.",
+      "on_screen_text": "Por que a lupa existe?",
+      "visual_type": "metaphor",
+      "visual_prompt": "Lupa de alerta 'ALTO EM' no centro; ícones dos três nutrientes surgem abaixo; selo 'o problema é o excesso'.",
+      "scientific_guardrail": "Não demonizar alimentos: deixar claro que o problema é o excesso frequente, não o consumo ocasional.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Parte 2 · série da Lupa",
+              "bg": "paper",
+              "size": 34
+            },
+            "y": 420,
+            "at": 0.2,
+            "enter": "pop"
+          },
+          {
+            "figure": "lupa_alto_em",
+            "params": {
+              "width": 360
+            },
+            "y": 740,
+            "at": "@lupa",
+            "enter": "pop",
+            "sfx": "pop",
+            "motion": [
+              {
+                "at": "@Açúcar-0.2",
+                "y": 690,
+                "scale": 0.85,
+                "dur": 0.4,
+                "ease": "out"
+              }
+            ]
+          },
+          {
+            "figure": "nutrient_icon",
+            "params": {
+              "kind": "sugar"
+            },
+            "x": 200,
+            "y": 1120,
+            "scale": 0.8,
+            "at": "@Açúcar",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "nutrient_icon",
+            "params": {
+              "kind": "fat"
+            },
+            "x": 540,
+            "y": 1120,
+            "scale": 0.8,
+            "at": "@gordura",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "nutrient_icon",
+            "params": {
+              "kind": "salt"
+            },
+            "x": 880,
+            "y": 1100,
+            "scale": 0.8,
+            "at": "@sal",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "o problema é o EXCESSO",
+              "bg": "yellow",
+              "icon": "warn",
+              "size": 40
+            },
+            "y": 1420,
+            "at": "@excesso",
+            "enter": "pop",
+            "sfx": "ding"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 2,
+      "act": "micro_phenomenon",
+      "duration_sec": 14,
+      "narration": "Começa pelo sódio. O sal segura água no corpo e aumenta o volume de sangue. Mais líquido no mesmo cano: a pressão sobe. Com os anos, isso cansa o coração e aumenta o risco de infarto e derrame.",
+      "on_screen_text": "Sódio: a pressão sobe",
+      "visual_type": "metaphor",
+      "visual_prompt": "Ícone do sal; gotas d'água entrando num vaso sanguíneo em corte; medidor de pressão com ponteiro subindo; coração cansado.",
+      "scientific_guardrail": "Metáfora de encanamento: não sugerir que o sal 'entope' vasos. Não citar números de pressão nem dar orientação médica individual.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "nutrient_icon",
+            "params": {
+              "kind": "salt",
+              "label": ""
+            },
+            "y": 640,
+            "scale": 0.8,
+            "at": 0.2,
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@cano"
+          },
+          {
+            "figure": "water_drop",
+            "params": {},
+            "x": 360,
+            "y": 860,
+            "at": "@água",
+            "enter": "drop",
+            "exit_at": "@cano"
+          },
+          {
+            "figure": "water_drop",
+            "params": {},
+            "x": 540,
+            "y": 840,
+            "at": "@água+0.15",
+            "enter": "drop",
+            "exit_at": "@cano"
+          },
+          {
+            "figure": "water_drop",
+            "params": {},
+            "x": 720,
+            "y": 860,
+            "at": "@água+0.3",
+            "enter": "drop",
+            "exit_at": "@cano"
+          },
+          {
+            "figure": "artery",
+            "params": {},
+            "y": 1130,
+            "at": "@volume",
+            "enter": "slide_left",
+            "sfx": "whoosh",
+            "motion": [
+              {
+                "at": "@pressão",
+                "sy": 1.12,
+                "dur": 0.6,
+                "ease": "back"
+              }
+            ]
+          },
+          {
+            "figure": "gauge",
+            "params": {},
+            "y": 720,
+            "at": "@cano",
+            "enter": "pop",
+            "exit_at": "@coração-0.3"
+          },
+          {
+            "figure": "gauge_needle",
+            "params": {},
+            "y": 720,
+            "rot": -75,
+            "at": "@cano",
+            "enter": "pop",
+            "exit_at": "@coração-0.3",
+            "sfx": "pop",
+            "motion": [
+              {
+                "at": "@sobe",
+                "rot": 65,
+                "dur": 1.1,
+                "ease": "back"
+              }
+            ]
+          },
+          {
+            "figure": "heart",
+            "params": {},
+            "y": 720,
+            "scale": 0.95,
+            "at": "@coração",
+            "enter": "pop",
+            "loop": "pulse"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "risco de infarto e derrame",
+              "bg": "red",
+              "fg": "paper",
+              "icon": "warn",
+              "size": 38
+            },
+            "y": 1420,
+            "at": "@infarto",
+            "enter": "pop",
+            "sfx": "ding"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 3,
+      "act": "micro_phenomenon",
+      "duration_sec": 12,
+      "narration": "Agora, a gordura saturada. Em excesso, ela aumenta o colesterol ruim. Aos poucos, ele se acumula na parede das artérias, como sujeira num cano, e o caminho do sangue fica estreito.",
+      "on_screen_text": "Gordura saturada: o cano estreita",
+      "visual_type": "metaphor",
+      "visual_prompt": "Ícone da gordura; artéria em corte que vai ganhando placas amarelas e estreitando.",
+      "scientific_guardrail": "Não mostrar a gordura do alimento indo 'direto' para a artéria: o que se acumula é o colesterol LDL, ao longo de anos.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "nutrient_icon",
+            "params": {
+              "kind": "fat",
+              "label": ""
+            },
+            "y": 640,
+            "scale": 0.8,
+            "at": 0.2,
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@acumula"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "colesterol ruim (LDL)",
+              "bg": "yellow",
+              "size": 40
+            },
+            "y": 640,
+            "at": "@acumula",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "artery",
+            "params": {},
+            "y": 1050,
+            "at": 0.3,
+            "enter": "slide_left",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "artery",
+            "params": {
+              "plaque": 0.4
+            },
+            "y": 1050,
+            "at": "@parede",
+            "enter": "fade",
+            "enter_dur": 0.8
+          },
+          {
+            "figure": "artery",
+            "params": {
+              "plaque": 0.85
+            },
+            "y": 1050,
+            "at": "@caminho",
+            "enter": "fade",
+            "enter_dur": 0.8
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "menos espaço para o sangue",
+              "bg": "paper",
+              "size": 38
+            },
+            "y": 1380,
+            "at": "@estreito",
+            "enter": "pop",
+            "sfx": "ding"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 4,
+      "act": "micro_phenomenon",
+      "duration_sec": 13,
+      "narration": "E o açúcar adicionado? Em bebida doce, ele quase não mata a fome. O que sobra vira reserva de gordura e aumenta o risco de diabetes tipo 2. Na boca, alimenta as bactérias da cárie.",
+      "on_screen_text": "Açúcar: sobra, reserva e cárie",
+      "visual_type": "metaphor",
+      "visual_prompt": "Copo de bebida doce genérica; pote de 'reserva' enchendo; dente com bactérias simpáticas e cárie.",
+      "scientific_guardrail": "Não afirmar que açúcar causa diabetes diretamente: o risco aumenta via excesso de calorias e peso. Sem marca de bebida.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "soda_glass",
+            "params": {},
+            "x": 300,
+            "y": 830,
+            "at": "@bebida",
+            "enter": "slide_up",
+            "sfx": "whoosh",
+            "exit_at": "@boca-0.2"
+          },
+          {
+            "figure": "fat_jar",
+            "params": {
+              "level": 0.25
+            },
+            "x": 770,
+            "y": 830,
+            "at": "@reserva",
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@boca-0.2"
+          },
+          {
+            "figure": "fat_jar",
+            "params": {
+              "level": 0.8
+            },
+            "x": 770,
+            "y": 830,
+            "at": "@aumenta",
+            "enter": "fade",
+            "enter_dur": 0.6,
+            "exit_at": "@boca-0.2"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "risco de diabetes tipo 2",
+              "bg": "yellow",
+              "icon": "warn",
+              "size": 38
+            },
+            "y": 1280,
+            "at": "@diabetes",
+            "enter": "pop",
+            "sfx": "ding",
+            "exit_at": "@boca-0.2"
+          },
+          {
+            "figure": "tooth",
+            "params": {},
+            "y": 920,
+            "at": "@boca",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "bacteria",
+            "params": {
+              "seed": 2
+            },
+            "x": 340,
+            "y": 760,
+            "at": "@bactérias",
+            "enter": "pop",
+            "loop": "wiggle"
+          },
+          {
+            "figure": "bacteria",
+            "params": {
+              "color": "teal",
+              "seed": 5
+            },
+            "x": 750,
+            "y": 1060,
+            "at": "@bactérias+0.2",
+            "enter": "pop",
+            "loop": "wiggle"
+          },
+          {
+            "figure": "tooth",
+            "params": {
+              "cavity": true
+            },
+            "y": 920,
+            "at": "@cárie",
+            "enter": "fade",
+            "enter_dur": 0.3,
+            "sfx": "click"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 5,
+      "act": "macro_close",
+      "duration_sec": 11,
+      "narration": "A boa notícia: o corpo responde. Menos sal, menos açúcar e mais comida de verdade já ajudam. Por isso a lupa importa: ela avisa o excesso antes que vire problema.",
+      "on_screen_text": "O corpo responde",
+      "visual_type": "metaphor",
+      "visual_prompt": "Coração batendo tranquilo; prato com arroz, feijão, salada e legumes; a lupa voltando como aviso.",
+      "scientific_guardrail": "Tom de cuidado, não de culpa. Não prometer cura nem resultado individual.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "heart",
+            "params": {
+              "color": "pink"
+            },
+            "y": 680,
+            "scale": 0.9,
+            "at": 0.2,
+            "enter": "pop",
+            "loop": "pulse",
+            "sfx": "pop",
+            "exit_at": "@lupa-0.2"
+          },
+          {
+            "figure": "plate_food",
+            "params": {},
+            "y": 1110,
+            "at": "@comida",
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@lupa-0.2"
+          },
+          {
+            "figure": "lupa_alto_em",
+            "params": {
+              "width": 380
+            },
+            "y": 860,
+            "at": "@lupa",
+            "enter": "pop",
+            "sfx": "pop",
+            "loop": "pulse"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "aviso antes do problema",
+              "bg": "green",
+              "fg": "paper",
+              "icon": "check",
+              "size": 40
+            },
+            "y": 1300,
+            "at": "@antes",
+            "enter": "pop",
+            "sfx": "ding"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 6,
+      "act": "macro_close",
+      "duration_sec": 9,
+      "narration": "As recomendações são da Organização Mundial da Saúde e do Guia Alimentar do Ministério da Saúde. Os links estão na descrição.",
+      "on_screen_text": "Fontes",
+      "visual_type": "text_overlay",
+      "visual_prompt": "Cartões das fontes (OMS e Guia Alimentar), aviso de conteúdo educativo e chamada para a descrição.",
+      "scientific_guardrail": "Citar as fontes como publicadas; aviso de que o conteúdo é educativo e não substitui profissional de saúde.",
+      "visual_spec": {
+        "headline": false,
+        "layers": [
+          {
+            "figure": "text",
+            "params": {
+              "text": "Fontes oficiais",
+              "size": 72
+            },
+            "y": 420,
+            "at": 0.15,
+            "enter": "slide_down"
+          },
+          {
+            "figure": "doc_card",
+            "params": {
+              "title": "OMS",
+              "subtitle": "Organização Mundial da Saúde"
+            },
+            "y": 680,
+            "at": "@Organização",
+            "enter": "slide_left",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "doc_card",
+            "params": {
+              "title": "Guia Alimentar",
+              "subtitle": "Ministério da Saúde · 2014"
+            },
+            "y": 910,
+            "at": "@Guia",
+            "enter": "slide_left",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "links na descrição"
+            },
+            "y": 1130,
+            "at": "@links",
+            "enter": "pop",
+            "sfx": "ding"
+          },
+          {
+            "figure": "text",
+            "params": {
+              "text": "Conteúdo educativo. Não substitui orientação de profissional de saúde.",
+              "size": 30,
+              "weight": "semibold",
+              "color": "#cbd5e1",
+              "max_width": 820
+            },
+            "y": 1330,
+            "at": 0.6,
+            "enter": "fade"
+          }
+        ]
+      }
+    }
+  ]
+}

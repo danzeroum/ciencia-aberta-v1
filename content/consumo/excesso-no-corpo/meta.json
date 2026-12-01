@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "id": "excesso-no-corpo",
+  "title": "Por que a lupa existe: o que o excesso faz no corpo",
+  "area": "consumo",
+  "source": {
+    "work_type": "guia_oficial",
+    "work_title": "Guia Alimentar para a População Brasileira (2ª ed., 2014) e ficha 'Healthy diet' da Organização Mundial da Saúde",
+    "author": "Ministério da Saúde; Organização Mundial da Saúde (OMS)",
+    "institution": "Ministério da Saúde / OMS",
+    "year": 2014,
+    "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf",
+    "doi": null,
+    "verified": false
+  },
+  "pedagogy": {
+    "macro_hook": "Você já sabe achar a lupa 'ALTO EM'. Mas por que ela existe? Porque o excesso de sódio, gordura saturada e açúcar adicionado age no corpo, devagar, por anos.",
+    "micro_metaphor": "O corpo como encanamento: sal segura água e aumenta a pressão no cano; gordura saturada em excesso deixa 'sujeira' que estreita o cano; açúcar sobra e enche um pote de reserva.",
+    "macro_impact": "Entender o efeito no próprio corpo dá motivo para usar a lupa: ela avisa o excesso antes que vire problema.",
+    "target_duration_sec": 69
+  },
+  "review": {
+    "status": "draft",
+    "reviewers": [],
+    "history": [
+      {
+        "date": "2026-12-01",
+        "status": "draft",
+        "note": "Parte 2 da série da Lupa: o que o excesso faz no corpo. Criado para ser assistido depois de lupa-rotulagem-frontal."
+      }
+    ]
+  },
+  "fact_check": [
+    {
+      "claim": "Consumo excessivo de sal (sódio) eleva a pressão arterial; manter o sal abaixo de 5 g/dia ajuda a prevenir hipertensão e reduz o risco de doença do coração e AVC (derrame).",
+      "evidence": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet (seção sobre sal/sódio).",
+      "status": "pending"
+    },
+    {
+      "claim": "Mecanismo simplificado: o sódio faz o corpo reter água, aumentando o volume de sangue e a pressão nos vasos.",
+      "evidence": "TODO: citar material educativo oficial (Ministério da Saúde ou Sociedade Brasileira de Cardiologia) que descreva o mecanismo.",
+      "status": "pending"
+    },
+    {
+      "claim": "Gordura saturada em excesso aumenta o colesterol LDL ('ruim'), que se acumula na parede das artérias (aterosclerose) e estreita a passagem do sangue.",
+      "evidence": "OMS, diretriz sobre ácidos graxos saturados e trans (2023) e https://www.who.int/news-room/fact-sheets/detail/healthy-diet (limite de 10% da energia). Conferir a diretriz de 2023.",
+      "status": "pending"
+    },
+    {
+      "claim": "Açúcar livre em excesso está ligado a ganho de peso e cárie; bebidas açucaradas dão calorias com pouca saciedade; o excesso de peso aumenta o risco de diabetes tipo 2.",
+      "evidence": "OMS, Guideline: sugars intake for adults and children (2015); https://www.who.int/news-room/fact-sheets/detail/healthy-diet.",
+      "status": "pending"
+    },
+    {
+      "claim": "Reduzir sal e açúcar e priorizar comida de verdade (alimentos in natura e minimamente processados) traz benefícios à saúde.",
+      "evidence": "Guia Alimentar para a População Brasileira (2014), regra de ouro e capítulos 2 e 3; https://www.who.int/news-room/fact-sheets/detail/healthy-diet.",
+      "status": "pending"
+    },
+    {
+      "claim": "As figuras do corpo (cano, pote, coração) são metáforas e não representam anatomia exata.",
+      "evidence": "Decisão editorial; ver scientific_guardrail das cenas.",
+      "status": "pending"
+    }
+  ],
+  "production": {
+    "ai_generated_media": true,
+    "captions_required": true
+  },
+  "created_at": "2026-12-01T19:00:00-03:00",
+  "updated_at": "2026-12-01T19:00:00-03:00"
+}

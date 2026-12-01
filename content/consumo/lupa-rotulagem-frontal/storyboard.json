@@ -566,7 +566,7 @@
             "params": {
               "text": "link na descrição"
             },
-            "y": 1180,
+            "y": 1130,
             "at": "@link",
             "enter": "pop",
             "sfx": "ding"
@@ -574,12 +574,25 @@
           {
             "figure": "arrow",
             "params": {
-              "length": 180
+              "length": 110
             },
-            "y": 1370,
+            "y": 1270,
             "at": "@link+0.2",
             "enter": "fade",
             "loop": "float"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Próximo: o que o excesso faz no corpo",
+              "bg": "paper",
+              "icon": "check",
+              "size": 34
+            },
+            "y": 1430,
+            "at": "@descrição",
+            "enter": "pop",
+            "sfx": "pop"
           }
         ]
       }

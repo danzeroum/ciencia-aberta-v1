@@ -37,6 +37,11 @@
         "date": "2026-12-01",
         "status": "draft",
         "note": "Durações ajustadas ao tempo real da narração sintética (voz faber, ritmo 1.2): 67s + 2,8s de encerramento."
+      },
+      {
+        "date": "2026-12-01",
+        "status": "draft",
+        "note": "Chamada no fim para a Parte 2 (excesso-no-corpo)."
       }
     ]
   },

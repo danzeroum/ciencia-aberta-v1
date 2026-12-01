@@ -35,7 +35,8 @@ python src/media/video.py content/consumo/lupa-rotulagem-frontal      # vídeo f
 
 ## Episódios-piloto (status `draft`)
 - `content/fisica/gregory-niobato-litio/` — tese do "Doutor Cria" (Unicamp, 2026).
-- `content/consumo/lupa-rotulagem-frontal/` — a lupa "ALTO EM" nos rótulos.
+- `content/consumo/lupa-rotulagem-frontal/` — a lupa "ALTO EM" nos rótulos (Parte 1).
+- `content/consumo/excesso-no-corpo/` — o que o excesso de sódio, gordura saturada e açúcar faz no corpo (Parte 2).
 
 ## Licenças
 - Código: MIT ([`LICENSE`](LICENSE)).
