@@ -579,13 +579,13 @@
           {
             "figure": "chip",
             "params": {
-              "text": "Série completa: Partes 1, 2 e 3",
+              "text": "Próximo: os disfarces do açúcar",
               "bg": "paper",
               "icon": "check",
               "size": 34
             },
             "y": 1120,
-            "at": "@descrição",
+            "at": "@link+0.4",
             "enter": "pop"
           },
           {
