@@ -1,0 +1,39 @@
+# Segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Node (caso a vitrine evolua para um framework JS)
+node_modules/
+
+# Saídas geradas
+dist/
+build/
+out/
+
+# Mídia pesada: fica fora do Git (ver docs/adr/0002-midia-fora-do-git.md)
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.psd
+*.tmp
+content/**/assets/
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

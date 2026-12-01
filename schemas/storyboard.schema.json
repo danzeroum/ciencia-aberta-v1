@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/danzeroum/ciencia-aberta-v1/schemas/storyboard.schema.json",
+  "title": "EpisodeStoryboard",
+  "description": "Cenas do episódio. Ordem dos atos, numeração e soma das durações são checadas em src/review/validate.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "episode_id", "aspect_ratio", "scenes"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "episode_id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "aspect_ratio": { "type": "string", "enum": ["9:16", "16:9", "1:1"] },
+    "scenes": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["scene_number", "act", "duration_sec", "narration", "visual_type", "visual_prompt", "scientific_guardrail"],
+        "properties": {
+          "scene_number": { "type": "integer", "minimum": 1 },
+          "act": { "type": "string", "enum": ["macro_open", "micro_phenomenon", "macro_close"] },
+          "duration_sec": { "type": "integer", "minimum": 3, "maximum": 30 },
+          "narration": { "type": "string", "minLength": 10 },
+          "on_screen_text": { "type": "string", "maxLength": 80 },
+          "visual_type": {
+            "type": "string",
+            "enum": ["metaphor", "real_world", "text_overlay"],
+            "description": "Nunca usar IA para diagramas técnicos literais."
+          },
+          "visual_prompt": { "type": "string", "minLength": 15 },
+          "scientific_guardrail": {
+            "type": "string",
+            "minLength": 10,
+            "description": "O que a imagem/animação NÃO pode sugerir de errado."
+          }
+        }
+      }
+    }
+  }
+}
