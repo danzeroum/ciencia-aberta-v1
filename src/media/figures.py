@@ -421,8 +421,10 @@ def per100():
 
 @figure("ingredients_card")
 def ingredients_card(items: list[str] = ("Farinha de trigo", "Gordura vegetal", "Amido", "Sal", "Aromatizante"),
-                     highlight_first: bool = False, width: int = 640):
-    """Cartão da lista de ingredientes (genérica, nunca de produto real)."""
+                     highlight_first: bool = False, width: int = 640, highlight: list[int] | None = None,
+                     highlight_color: str = "yellow"):
+    """Cartão da lista de ingredientes (genérica, nunca de produto real). highlight = índices marcados."""
+    marked = set(highlight or []) | ({0} if highlight_first else set())
     lh = 74
     h = 130 + lh * len(items) + 30
     p = Pen(width, h)
@@ -430,10 +432,13 @@ def ingredients_card(items: list[str] = ("Farinha de trigo", "Gordura vegetal", 
     p.text(width / 2, 70, "INGREDIENTES", 44, fill="ink", weight="extrabold")
     for i, it in enumerate(items):
         y = 130 + lh * i + lh / 2
-        if highlight_first and i == 0:
-            p.rrect(30, y - lh / 2 + 6, width - 30, y + lh / 2 - 6, 18, fill="yellow")
+        if i in marked:
+            p.rrect(30, y - lh / 2 + 6, width - 30, y + lh / 2 - 6, 18, fill=highlight_color)
         p.circle(66, y, 10, fill="ink")
-        p.text(96, y, it, 40, fill="ink", weight="semibold" if i else "bold", anchor="lm")
+        fs = 40
+        while p.text_w(it, fs) > width - 130:
+            fs -= 1
+        p.text(96, y, it, fs, fill="ink", weight="semibold" if i else "bold", anchor="lm")
     return p.done()
 
 
@@ -920,4 +925,83 @@ def seasonings(size: int = 360):
         x, y = x * s, y * s
         p.line([(x, y + 60 * s), (x + math.sin(a) * 30 * s, y)], "#15803d", 6 * s)
         p.ellipse(x + math.sin(a) * 30 * s - 20 * s, y - 14 * s, x + math.sin(a) * 30 * s + 20 * s, y + 14 * s, fill="green")
+    return p.done()
+
+
+# ======================= rótulo: leitura avançada =======================
+
+@figure("masked_sugar")
+def masked_sugar(size: int = 300):
+    """Cubo de açúcar 'disfarçado' com máscara (personagem)."""
+    s = size / 300
+    p = Pen(size, size)
+    c = size / 2
+    r = 110 * s
+    p.poly([(c - r, c - r * .45), (c, c - r * .95), (c + r, c - r * .45), (c, c + r * .05)], fill="paper")
+    p.poly([(c - r, c - r * .45), (c, c + r * .05), (c, c + r * 1.05), (c - r, c + r * .55)], fill="#e2e8f0")
+    p.poly([(c + r, c - r * .45), (c, c + r * .05), (c, c + r * 1.05), (c + r, c + r * .55)], fill="#cbd5e1")
+    # máscara sobre a face frontal esquerda/direita
+    my = c + r * .3
+    p.rrect(c - r * .95, my - 26 * s, c + r * .95, my + 26 * s, 26 * s, fill="ink")
+    for dx in (-1, 1):
+        p.ellipse(c + dx * r * .45 - 24 * s, my - 14 * s, c + dx * r * .45 + 24 * s, my + 14 * s, fill="paper")
+        p.circle(c + dx * r * .45 + 4 * s, my, 7 * s, fill="ink")
+    p.line([(c - r * .95, my), (c - r * 1.25, my - 30 * s)], "ink", 8 * s)
+    p.line([(c + r * .95, my), (c + r * 1.25, my - 30 * s)], "ink", 8 * s)
+    p.arc(c - 30 * s, c + r * .55, c + 30 * s, c + r * .85, 20, 160, "ink", 6 * s)
+    return p.done()
+
+
+@figure("bars")
+def bars(items: list[dict] = ({"label": "A", "value": 3}, {"label": "B", "value": 1}), width: int = 900,
+         title: str | None = None, note: str | None = None):
+    """Barras horizontais. items = [{"label", "value", "color"?}] (valores ilustrativos)."""
+    bh, gap, label_w = 64, 22, 330
+    top = 70 if title else 20
+    h = int(top + len(items) * (bh + gap) + (60 if note else 20))
+    p = Pen(width, h)
+    p.rrect(0, 0, width, h, 32, fill="#0f172acc")
+    if title:
+        p.text(width / 2, 40, title, 36, fill="paper", weight="extrabold")
+    vmax = max(i["value"] for i in items) or 1
+    for k, it in enumerate(items):
+        y = top + k * (bh + gap)
+        fs = 32
+        while p.text_w(it["label"], fs, "semibold") > label_w - 30:
+            fs -= 1
+        p.text(label_w - 16, y + bh / 2, it["label"], fs, fill="paper", weight="semibold", anchor="rm")
+        bw = (width - label_w - 30) * it["value"] / vmax
+        p.rrect(label_w, y, label_w + max(bw, bh * .5), y + bh, 14, fill=it.get("color", "sky"))
+    if note:
+        p.text(width / 2, h - 30, note, 26, fill="#cbd5e1", weight="medium")
+    return p.done()
+
+
+@figure("nutrition_table")
+def nutrition_table(rows: list[list[str]] = (["Valor energético", "450 kcal"], ["Carboidratos", "65 g"],
+                                             ["Açúcares totais", "30 g"], ["Açúcares adicionados", "28 g"],
+                                             ["Proteínas", "6 g"], ["Gorduras totais", "18 g"],
+                                             ["Gorduras saturadas", "8 g"], ["Sódio", "300 mg"]),
+                    highlight_row: int | None = None, highlight_col: bool = False, width: int = 760):
+    """Tabela de informação nutricional simplificada (valores ilustrativos, coluna por 100 g)."""
+    rh = 62
+    top = 150
+    h = top + rh * len(rows) + 70
+    p = Pen(width, h)
+    p.rect(0, 0, width, h, fill="paper")
+    p.d.rectangle([0, 0, width * SS - 1, h * SS - 1], outline=color("ink"), width=6 * SS)
+    p.text(width / 2, 52, "INFORMAÇÃO NUTRICIONAL", 40, fill="ink", weight="extrabold")
+    col = width - 170
+    if highlight_col:
+        p.rect(col - 70, 92, width - 20, top + rh * len(rows), fill="#fde68a")
+    p.text(col + 50, 120, "100 g", 32, fill="ink", weight="extrabold")
+    p.rect(20, top - 6, width - 20, top, fill="ink")
+    for i, (name, val) in enumerate(rows):
+        y = top + rh * i
+        if highlight_row == i:
+            p.rect(14, y + 4, width - 14, y + rh - 4, fill="yellow")
+        p.text(36, y + rh / 2, name, 32, fill="ink", weight="bold" if highlight_row == i else "medium", anchor="lm")
+        p.text(col + 50, y + rh / 2, val, 32, fill="ink", weight="bold")
+        p.rect(20, y + rh - 2, width - 20, y + rh, fill="#cbd5e1")
+    p.text(width / 2, h - 34, "valores ilustrativos", 26, fill="#64748b", weight="medium")
     return p.done()
