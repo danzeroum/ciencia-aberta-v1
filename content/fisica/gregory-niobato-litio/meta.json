@@ -17,7 +17,7 @@
     "macro_hook": "Uma lâmpada solta trilhões de fótons por segundo. E se você precisasse de um só, exatamente na hora em que pedisse?",
     "micro_metaphor": "Pescaria com sino: várias linhas (fontes) que raramente fisgam; quando um sino toca (detecção que anuncia o par), uma comporta rapidíssima (chave eletro-óptica de niobato de lítio) manda aquele peixe para uma única cesta.",
     "macro_impact": "Chaves rápidas e de baixa perda permitem juntar várias fontes probabilísticas numa fonte quase sob demanda de fótons únicos, um ingrediente de computação e comunicação quânticas com luz.",
-    "target_duration_sec": 120
+    "target_duration_sec": 100
   },
   "review": {
     "status": "draft",

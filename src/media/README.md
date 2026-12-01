@@ -32,7 +32,8 @@ O animatic transforma `storyboard.json` em:
 - `animatic.mp4`: cartelas 1080x1920 com texto de tela, área reservada para a imagem
   (com o prompt e o tipo visual) e **legenda queimada** no tempo exato de cada cena;
 - `legendas.srt`: legenda pronta para o editor/plataforma;
-- `kit-producao.md`: roteiro de montagem com tempos, falas, prompts, guardrails, as
+- `kit-producao.md`: roteiro marcado para locução (`/` pausa curta, `//` pausa de frase),
+  mapa de encaixe por tempo (figuras por código ou cartela), falas, guardrails, as
   afirmações ainda pendentes e o checklist de publicação.
 
 ```bash

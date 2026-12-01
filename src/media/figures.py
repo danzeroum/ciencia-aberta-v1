@@ -1004,6 +1004,7 @@ def nutrition_table(rows: list[list[str]] = (["Valor energético", "450 kcal"], 
         p.text(col + 50, y + rh / 2, val, 32, fill="ink", weight="bold")
         p.rect(20, y + rh - 2, width - 20, y + rh, fill="#cbd5e1")
     p.text(width / 2, h - 34, "valores ilustrativos", 26, fill="#64748b", weight="medium")
+    return p.done()
 
 
 # ======================= fotônica (metáforas visuais, não diagramas de engenharia) =======================
@@ -1114,4 +1115,167 @@ def ln_chip(width: int = 680, state: str = "off", pulse: bool = True):
     if pulse and state != "idle":
         x, y = (front if lit_front else back)[int(len(front) * .85)]
         _pulse(p, x, y, 10 * s)
+    return p.done()
+
+
+@figure("photon", shadow=False)
+def photon(size: int = 90, color_: str = CORE, **kw):
+    """Um fóton como pulso de luz (núcleo claro com halo). Não é uma 'bolinha' com tamanho real."""
+    c = kw.get("color", color_)
+    p = Pen(size, size)
+    r = size / 2
+    for k, a in ((1.0, "22"), (.72, "44"), (.5, "88")):
+        p.circle(r, r, r * k, fill=c + a)
+    p.circle(r, r, r * .28, fill="#ecfeff")
+    return p.done()
+
+
+@figure("lamp")
+def lamp(size: int = 420, on: bool = True, burst: bool = False):
+    """Lâmpada comum. burst=True: incontáveis pontinhos de luz saindo para todo lado."""
+    s = size / 420
+    w, h = int(size * 1.3), int(size * 1.4)
+    p = Pen(w, h)
+    cx, cy, r = w / 2, 250 * s, 130 * s
+    if on:
+        for k, a in ((1.75, "18"), (1.5, "30"), (1.25, "50")):
+            p.circle(cx, cy, r * k * .9, fill="#fde68a" + a)
+    if burst:
+        rnd = random.Random(7)
+        for _ in range(140):  # muitos e sem padrão: a ideia é "incontáveis"
+            ang, d = rnd.uniform(0, 2 * math.pi), rnd.uniform(r * 1.05, w * .48)
+            x, y = cx + math.cos(ang) * d, cy + math.sin(ang) * d * .95
+            if 0 < x < w and 0 < y < h * .78:
+                p.circle(x, y, rnd.uniform(2.5, 5.5) * s, fill="#fef9c3")
+    p.circle(cx, cy, r, fill="#fef3c7" if on else "#e2e8f0", outline="#fbbf24" if on else "#94a3b8", width=6 * s)
+    p.line([(cx - 34 * s, cy + 20 * s), (cx - 14 * s, cy - 24 * s), (cx + 14 * s, cy + 20 * s),
+            (cx + 34 * s, cy - 24 * s)], "#f59e0b" if on else "#64748b", 7 * s)
+    p.poly([(cx - 62 * s, cy + 108 * s), (cx + 62 * s, cy + 108 * s), (cx + 50 * s, cy + 150 * s), (cx - 50 * s, cy + 150 * s)],
+           fill="#cbd5e1")
+    for k in range(3):
+        y = cy + (156 + k * 26) * s
+        p.rrect(cx - 54 * s, y, cx + 54 * s, y + 20 * s, 8 * s, fill="#94a3b8" if k % 2 else "#64748b")
+    p.rrect(cx - 26 * s, cy + 234 * s, cx + 26 * s, cy + 262 * s, 10 * s, fill="#334155")
+    return p.done()
+
+
+@figure("photon_stream")
+def photon_stream(pattern: str = "1010011010", label: str | None = None, width: int = 900,
+                  lit: bool = True):
+    """Canal com janelas de tempo; '1' = um fóton naquela janela, '0' = vazia.
+    Serve para mostrar fonte probabilística (muitos 0) x várias fontes chaveadas (menos 0, nunca só 1)."""
+    n = len(pattern)
+    top = 70 if label else 10
+    h = top + 110
+    p = Pen(width, h)
+    if label:
+        p.text(width / 2, 34, label, 38, fill="paper", weight="semibold")
+    y = top + 50
+    _cladding(p, [[(30, y), (width - 30, y)]], 64)
+    p.line([(30, y), (width - 30, y)], "#155e75", 10)
+    step = (width - 80) / n
+    for i, ch in enumerate(pattern):
+        x = 40 + step * (i + .5)
+        p.rrect(x - step * .38, y - 34, x + step * .38, y + 34, 12, outline="#ffffff55", width=2)
+        if ch == "1" and lit:
+            _pulse(p, x, y, min(14, step * .14))
+    return p.done()
+
+
+@figure("fishing_rod")
+def fishing_rod(size: int = 520, catch: str = "none"):
+    """Vara de pesca sobre a água (metáfora da fonte probabilística). catch: 'none' ou 'fish'."""
+    s = size / 520
+    w, h = size, int(size * 1.05)
+    p = Pen(w, h)
+    water = h * .58
+    p.rrect(0, water, w, h, 40 * s, fill="#0c4a6e")
+    for k in range(4):
+        yy = water + (40 + k * 48) * s
+        p.arc(40 * s + k * 60 * s, yy - 14 * s, 160 * s + k * 60 * s, yy + 14 * s, 200, 340, "#38bdf8", 5 * s)
+    tip = (w * .78, 40 * s)
+    p.line([(40 * s, water - 10 * s), tip], "#92400e", 16 * s)
+    p.circle(110 * s, water - 50 * s, 26 * s, fill="#475569")
+    end = (w * .78, water + 120 * s)
+    p.d.line([(tip[0] * SS, tip[1] * SS), (end[0] * SS, end[1] * SS)], fill="#e2e8f0", width=int(3 * s * SS))
+    if catch == "fish":
+        fx, fy = end[0], end[1] + 30 * s
+        p.ellipse(fx - 70 * s, fy - 34 * s, fx + 50 * s, fy + 34 * s, fill="#fbbf24")
+        p.poly([(fx + 40 * s, fy), (fx + 90 * s, fy - 36 * s), (fx + 90 * s, fy + 36 * s)], fill="#f59e0b")
+        p.circle(fx - 40 * s, fy - 8 * s, 8 * s, fill="ink")
+    else:
+        p.arc(end[0] - 16 * s, end[1] - 4 * s, end[0] + 16 * s, end[1] + 28 * s, 0, 180, "#e2e8f0", 4 * s)
+    return p.done()
+
+
+@figure("bell")
+def bell(size: int = 260, ringing: bool = False):
+    """Sino dourado = detector que 'anuncia' o par. ringing=True desenha ondas de som."""
+    s = size / 260
+    w, h = int(size * 1.6), size
+    p = Pen(w, h)
+    cx = w / 2
+    if ringing:
+        for k in range(3):
+            rr = (120 + k * 40) * s
+            p.arc(cx - rr, h * .5 - rr, cx + rr, h * .5 + rr, 200, 250, "#fde68a", 8 * s)
+            p.arc(cx - rr, h * .5 - rr, cx + rr, h * .5 + rr, 290, 340, "#fde68a", 8 * s)
+    p.circle(cx, 30 * s, 16 * s, fill="#b45309")
+    p.poly([(cx - 30 * s, 40 * s), (cx + 30 * s, 40 * s), (cx + 70 * s, 150 * s), (cx + 96 * s, 200 * s),
+            (cx - 96 * s, 200 * s), (cx - 70 * s, 150 * s)], fill="#fbbf24")
+    p.rrect(cx - 106 * s, 196 * s, cx + 106 * s, 216 * s, 10 * s, fill="#d97706")
+    p.circle(cx, 232 * s, 20 * s, fill="#b45309")
+    p.poly([(cx - 20 * s, 60 * s), (cx - 6 * s, 60 * s), (cx - 40 * s, 180 * s), (cx - 62 * s, 180 * s)], fill="#fde68a")
+    return p.done()
+
+
+@figure("padlock")
+def padlock(size: int = 220):
+    """Cadeado simples, sem números nem códigos (guardrail do piloto de física)."""
+    s = size / 220
+    p = Pen(size, int(size * 1.2))
+    cx = size / 2
+    p.arc(cx - 64 * s, 20 * s, cx + 64 * s, 150 * s, 180, 360, "#cbd5e1", 22 * s)
+    p.rect(cx - 75 * s, 82 * s, cx - 53 * s, 120 * s, fill="#cbd5e1")
+    p.rect(cx + 53 * s, 82 * s, cx + 75 * s, 120 * s, fill="#cbd5e1")
+    p.rrect(cx - 96 * s, 110 * s, cx + 96 * s, 260 * s, 26 * s, fill="#facc15")
+    p.circle(cx, 172 * s, 18 * s, fill="ink")
+    p.rrect(cx - 7 * s, 176 * s, cx + 7 * s, 218 * s, 5 * s, fill="ink")
+    return p.done()
+
+
+@figure("mux")
+def mux(sources: int = 4, active: int | None = None, width: int = 900):
+    """Várias fontes (com seu sino) ligadas a uma única saída por uma comporta.
+    active: índice (0..sources-1) da fonte cujo sino tocou; a comporta manda o par dela para a saída.
+    None: comporta parada, nenhuma fonte anunciou."""
+    h = int(width * .95)
+    p = Pen(width, h)
+    gx, gy = width * .66, h / 2
+    ys = [h * (i + 1) / (sources + 1) for i in range(sources)]
+    paths = []
+    for y in ys:
+        paths.append(_bezier((40, y), (width * .34, y), (gx - 140, y), (gx - 50, gy + (y - gy) * .25)))
+    out = [(gx + 50, gy), (width - 30, gy)]
+    _cladding(p, paths + [out], 30)
+    for i, pts in enumerate(paths):
+        lit = active == i
+        p.line(pts, CORE if lit else "#155e75", 10)
+        by = ys[i]
+        bc = "#fbbf24" if lit else "#a16207"  # sininho de cada fonte
+        p.poly([(110, by - 52), (130, by - 52), (146, by - 18), (94, by - 18)], fill=bc)
+        p.circle(120, by - 12, 6, fill=bc)
+        if lit:
+            for k in (1, 2):
+                p.arc(120 - 30 * k, by - 40 - 30 * k, 120 + 30 * k, by - 40 + 30 * k, 300, 350, "#fde68a", 4)
+    p.line(out, CORE if active is not None else "#155e75", 10)
+    # comporta (cristal) com seta indicando a fonte escolhida
+    p.rrect(gx - 60, gy - 70, gx + 60, gy + 70, 22, fill="#bae6fdcc", outline="#ffffff", width=3)
+    if active is not None:
+        ty = gy + (ys[active] - gy) * .25
+        p.line([(gx - 40, ty), (gx + 40, gy)], GOLD, 10)
+        _pulse(p, width - 120, gy, 14)
+        _pulse(p, *paths[active][int(len(paths[active]) * .6)], 11)
+    else:
+        p.line([(gx - 40, gy), (gx + 40, gy)], "#a16207", 10)
     return p.done()

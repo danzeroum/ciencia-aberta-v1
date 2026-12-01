@@ -10,7 +10,7 @@ Uso:
 Saída (fora do Git, ver ADR 0002): out/<area>/<slug>/
     animatic.mp4     cartelas 1080x1920 com legenda queimada (mudo, ou com --audio)
     legendas.srt     legenda para subir junto do vídeo final
-    kit-producao.md  locução marcada, prompts de clipes [CLIPE n · Xs], mapa de encaixe, checklist
+    kit-producao.md  locução marcada, mapa de encaixe, cenas em detalhe, checklist
     frames/          PNG de cada cartela
 """
 from __future__ import annotations
@@ -182,19 +182,6 @@ def render_frame(meta: dict, cue: Cue) -> Image.Image:
 
 # ---------- saídas ----------
 
-CLIP_MARKER = re.compile(r"^\[CLIPE\s+(\d+)\s*·\s*(\d+)\s*s\]\s*")
-
-
-def clip_marker(visual_prompt: str) -> tuple[int, int, str] | None:
-    """Lê a marcação '[CLIPE n · 8s]' no início do visual_prompt.
-
-    Marca a cena que recebe um clipe gerado manualmente fora do repositório (sem API no motor,
-    AGENTS.md regra 8). Devolve (número, segundos, prompt sem a marcação) ou None.
-    """
-    m = CLIP_MARKER.match(visual_prompt)
-    return (int(m.group(1)), int(m.group(2)), visual_prompt[m.end():].strip()) if m else None
-
-
 def _mmss(sec: float) -> str:
     return _ts(sec)[3:8]
 
@@ -211,22 +198,12 @@ def fit_map(board: dict) -> list[tuple[float, float, int, str, str]]:
     rows, t = [], 0.0
     for s in board["scenes"]:
         dur = float(s["duration_sec"])
-        clip = clip_marker(s["visual_prompt"])
         layers = (s.get("visual_spec") or {}).get("layers") or []
         if layers:
             figs = ", ".join(dict.fromkeys(L["figure"] for L in layers))
-            rest = ("Figuras por código", f"visual_spec: {figs}")
+            rows.append((t, t + dur, s["scene_number"], "Figuras por código", f"visual_spec: {figs}"))
         else:
-            rest = ("Cartela / B-roll", s.get("on_screen_text") or s["visual_prompt"][:60])
-        if clip:
-            n, secs, _ = clip
-            used = min(float(secs), dur)
-            rows.append((t, t + used, s["scene_number"], f"CLIPE {n} ({secs}s, gerado fora)",
-                         "excede a cena: cortar" if secs > dur else "início da cena"))
-            if dur - used > 0:
-                rows.append((t + used, t + dur, s["scene_number"], *rest))
-        else:
-            rows.append((t, t + dur, s["scene_number"], *rest))
+            rows.append((t, t + dur, s["scene_number"], "Cartela", s.get("on_screen_text") or s["visual_prompt"][:60]))
         t += dur
     return rows
 
@@ -253,23 +230,13 @@ def kit_markdown(meta: dict, board: dict, cues: list[Cue]) -> str:
                 f"{s['duration_sec']}s · {words} palavras ({words / s['duration_sec']:.1f}/s)", "",
                 f"> {voiceover_marks(s['narration'])}", ""]
 
-    clips = [(clip_marker(s["visual_prompt"]), s, t0) for s, t0 in zip(scenes, starts)]
-    clips = [(c, s, t0) for c, s, t0 in clips if c]
-    out += ["## 2. Prompts de clipes (geração manual, fora do repositório)", ""]
-    if not clips:
-        out += ["Nenhuma cena marcada com `[CLIPE n · Xs]` no `visual_prompt`.", ""]
-    for (n, secs, prompt), s, t0 in sorted(clips, key=lambda x: x[0][0]):
-        out += [f"### Clipe {n} · {secs}s → Cena {s['scene_number']} "
-                f"({_mmss(t0)}–{_mmss(t0 + s['duration_sec'])})", "", "```text", prompt, "```", "",
-                f"- **Conferir antes de usar (guardrail):** {s['scientific_guardrail']}", ""]
-
-    out += ["## 3. Mapa de encaixe", "",
+    out += ["## 2. Mapa de encaixe", "",
             "| Início | Fim | Cena | Fonte visual | O que entra |", "|---|---|---|---|---|"]
     for a, b, n, src, what in fit_map(board):
         out.append(f"| {_mmss(a)} | {_mmss(b)} | {n} | {src} | {what} |")
     out += [""]
 
-    out += ["## 4. Cenas em detalhe", ""]
+    out += ["## 3. Cenas em detalhe", ""]
     for s, t0 in zip(scenes, starts):
         out += [f"### Cena {s['scene_number']} · {ACT_LABELS[s['act']]} · {_mmss(t0)}–{_mmss(t0 + s['duration_sec'])}",
                 f"- **Fala:** {s['narration']}",
@@ -282,9 +249,6 @@ def kit_markdown(meta: dict, board: dict, cues: list[Cue]) -> str:
             "- [ ] Selo de revisão e aviso de IA visíveis",
             "- [ ] Link da fonte na descrição",
             "- [ ] Nenhuma marca real visível (área consumo)"]
-    if clips:
-        out += ["- [ ] Cada clipe conferido contra o guardrail da cena (sem texto, números ou diagramas inventados)",
-                "- [ ] Clipes guardados no storage externo, não no Git (ADR 0002)"]
     return "\n".join(out + [""])
 
 
