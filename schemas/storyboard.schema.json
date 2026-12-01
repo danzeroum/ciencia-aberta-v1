@@ -5,34 +5,254 @@
   "description": "Cenas do episódio. Ordem dos atos, numeração e soma das durações são checadas em src/review/validate.py.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "episode_id", "aspect_ratio", "scenes"],
+  "required": [
+    "schema_version",
+    "episode_id",
+    "aspect_ratio",
+    "scenes"
+  ],
   "properties": {
-    "schema_version": { "const": "1.0" },
-    "episode_id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-    "aspect_ratio": { "type": "string", "enum": ["9:16", "16:9", "1:1"] },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "episode_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "enum": [
+        "9:16",
+        "16:9",
+        "1:1"
+      ]
+    },
     "scenes": {
       "type": "array",
       "minItems": 3,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["scene_number", "act", "duration_sec", "narration", "visual_type", "visual_prompt", "scientific_guardrail"],
+        "required": [
+          "scene_number",
+          "act",
+          "duration_sec",
+          "narration",
+          "visual_type",
+          "visual_prompt",
+          "scientific_guardrail"
+        ],
         "properties": {
-          "scene_number": { "type": "integer", "minimum": 1 },
-          "act": { "type": "string", "enum": ["macro_open", "micro_phenomenon", "macro_close"] },
-          "duration_sec": { "type": "integer", "minimum": 3, "maximum": 30 },
-          "narration": { "type": "string", "minLength": 10 },
-          "on_screen_text": { "type": "string", "maxLength": 80 },
+          "scene_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "act": {
+            "type": "string",
+            "enum": [
+              "macro_open",
+              "micro_phenomenon",
+              "macro_close"
+            ]
+          },
+          "duration_sec": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 30
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 10
+          },
+          "on_screen_text": {
+            "type": "string",
+            "maxLength": 80
+          },
           "visual_type": {
             "type": "string",
-            "enum": ["metaphor", "real_world", "text_overlay"],
+            "enum": [
+              "metaphor",
+              "real_world",
+              "text_overlay"
+            ],
             "description": "Nunca usar IA para diagramas técnicos literais."
           },
-          "visual_prompt": { "type": "string", "minLength": 15 },
+          "visual_prompt": {
+            "type": "string",
+            "minLength": 15
+          },
           "scientific_guardrail": {
             "type": "string",
             "minLength": 10,
             "description": "O que a imagem/animação NÃO pode sugerir de errado."
+          },
+          "visual_spec": {
+            "$ref": "#/$defs/visual_spec"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "time": {
+      "description": "Segundos desde o início da cena, ou âncora na narração: '@palavra', '@palavra:2', '@palavra+0.4', 'end-1'.",
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "string",
+          "pattern": "^(@[^+\\-:\\s]+(:\\d+)?([+-]\\d+(\\.\\d+)?)?|end([+-]\\d+(\\.\\d+)?)?)$"
+        }
+      ]
+    },
+    "visual_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Direção de arte programática (src/media/video.py). Opcional: sem ele a cena vira um cartão simples.",
+      "properties": {
+        "headline": {
+          "type": "boolean",
+          "description": "false esconde o on_screen_text no topo."
+        },
+        "headline_y": {
+          "type": "number"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          }
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "figure"
+      ],
+      "properties": {
+        "figure": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$",
+          "description": "Nome em src/media/figures.py (REGISTRY)."
+        },
+        "params": {
+          "type": "object"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "scale": {
+          "type": "number"
+        },
+        "sx": {
+          "type": "number"
+        },
+        "sy": {
+          "type": "number"
+        },
+        "rot": {
+          "type": "number"
+        },
+        "opacity": {
+          "type": "number"
+        },
+        "z": {
+          "type": "integer"
+        },
+        "at": {
+          "$ref": "#/$defs/time"
+        },
+        "exit_at": {
+          "$ref": "#/$defs/time"
+        },
+        "enter": {
+          "enum": [
+            "none",
+            "fade",
+            "pop",
+            "slide_up",
+            "slide_down",
+            "slide_left",
+            "slide_right",
+            "drop",
+            "grow_x",
+            "flash"
+          ]
+        },
+        "enter_dur": {
+          "type": "number",
+          "minimum": 0
+        },
+        "loop": {
+          "enum": [
+            "none",
+            "float",
+            "pulse",
+            "wiggle",
+            "spin"
+          ]
+        },
+        "sfx": {
+          "enum": [
+            "pop",
+            "whoosh",
+            "click",
+            "ding"
+          ]
+        },
+        "motion": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "at"
+            ],
+            "properties": {
+              "at": {
+                "$ref": "#/$defs/time"
+              },
+              "dur": {
+                "type": "number",
+                "minimum": 0
+              },
+              "ease": {
+                "enum": [
+                  "linear",
+                  "out",
+                  "in_out",
+                  "back"
+                ]
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "scale": {
+                "type": "number"
+              },
+              "sx": {
+                "type": "number"
+              },
+              "sy": {
+                "type": "number"
+              },
+              "rot": {
+                "type": "number"
+              },
+              "opacity": {
+                "type": "number"
+              }
+            }
           }
         }
       }

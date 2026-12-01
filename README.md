@@ -23,6 +23,7 @@ python src/review/validate.py
 python -m pytest -q
 python src/web/build.py --include-drafts   # abre dist/index.html
 python src/media/animatic.py content/consumo/lupa-rotulagem-frontal   # vídeo-rascunho em out/
+python src/media/video.py content/consumo/lupa-rotulagem-frontal      # vídeo final em out/
 ```
 
 ## Estrutura

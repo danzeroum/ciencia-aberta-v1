@@ -24,6 +24,7 @@ Duas "portas de entrada", um único motor:
 | `src/review/validate.py` | Validador (schema + regras cruzadas). Roda no CI |
 | `src/web/build.py` | Gera vitrine estática mínima em `dist/` |
 | `src/media/animatic.py` | Storyboard → vídeo-rascunho + `legendas.srt` + kit de produção manual (saída em `out/`) |
+| `src/media/video.py` | Vídeo final: figuras por código (`figures.py`) + voz local (`tts.py`, `lexicon.json`) + trilha (`audio.py`). Ver ADR 0004 |
 | `src/pipeline/`, `src/security/` | Reservados (só README com o contrato esperado) |
 
 ## 3. Comandos
@@ -33,6 +34,7 @@ python src/review/validate.py          # valida todo content/
 python -m pytest -q                    # testes do validador
 python src/web/build.py --include-drafts   # gera dist/index.html
 python src/media/animatic.py content/<area>/<slug>   # animatic em out/ (precisa de ffmpeg)
+python src/media/video.py content/<area>/<slug>      # vídeo final em out/ (voz faber; --voice cadu|jeff)
 ```
 **Toda mudança em `content/`, `schemas/` ou `src/review/` precisa passar nos dois primeiros comandos.**
 
@@ -44,7 +46,7 @@ python src/media/animatic.py content/<area>/<slug>   # animatic em out/ (precisa
 5. **Metáfora pode simplificar, nunca ensinar o mecanismo errado.** Cada cena tem `scientific_guardrail`. Prompts visuais: metáforas ou cenas reais, nunca diagramas/equações gerados por IA.
 6. **Consumo: categorias, não marcas.** Não citar marca/produto específico como negativo na v1 (risco jurídico).
 7. **Sem segredos no Git.** Chaves só por variável de ambiente (`.env`, ignorado). Veja `.env.example`.
-8. **Primeiro à mão, depois automação.** Não construir gerador completo de vídeo antes de 3–5 vídeos validados com público; o animatic é o limite da v1.
+8. **Custo zero antes da validação.** O vídeo é feito com o motor programático (`src/media/video.py`: figuras por código + voz local), conforme o ADR 0004. APIs pagas de imagem ou voz e plataforma web só entram depois de 3–5 vídeos validados com público. Cena nova: componha figuras existentes em `visual_spec`; figura nova vai para `figures.py`, nunca para dentro do episódio.
 9. **Mídia pesada fora do Git.** Vídeo/áudio/imagens finais vão para storage externo; no repo fica só o que gera a mídia (roteiro, storyboard, prompts). Ver ADR 0002.
 10. **Pastas:** área e slug em minúsculas, sem acento, `[a-z0-9-]`. `id` = nome da pasta; `area` = pasta-pai.
 11. **Português do Brasil** em conteúdo e documentação; código e chaves JSON em inglês.

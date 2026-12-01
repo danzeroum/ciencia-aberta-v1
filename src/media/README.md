@@ -1,9 +1,32 @@
 # src/media
 
-## Agora (v1): `animatic.py`, o rascunho de vídeo
-Decisão de sequenciamento: **o primeiro vídeo é montado à mão.** Automação completa
-(TTS + geração de imagem + montagem) só depois de 3 a 5 vídeos validados com público
-(`docs/analise-v1.md`, item 3.4).
+## `video.py`: vídeo final (ADR 0004)
+```bash
+python src/media/video.py content/consumo/lupa-rotulagem-frontal            # voz faber
+python src/media/video.py content/consumo/lupa-rotulagem-frontal --voice jeff --pace 1.1
+python src/media/video.py content/consumo/lupa-rotulagem-frontal --scenes 3 --fps 10   # prévia rápida
+```
+Saída em `out/<area>/<slug>/`: `video.mp4`, `capa.png`, `legendas.srt`, `relatorio.md`
+(diferença de tempo entre storyboard e vídeo, e afirmações pendentes).
+
+| Arquivo | Papel |
+|---|---|
+| `figures.py` | Biblioteca de figuras (REGISTRY). Para um tema novo, crie figuras aqui |
+| `video.py` | Motor: camadas, animação, âncoras "@palavra", legenda karaokê, montagem |
+| `tts.py` + `lexicon.json` | Voz Piper local e dicionário de pronúncia global |
+| `audio.py` | Trilha, efeitos (pop, whoosh, click, ding) e mixagem com ducking |
+| `assets.py` | Baixa fontes e vozes para `~/.cache/ciencia-aberta` (fora do Git) |
+
+### Exemplo de camada (`storyboard.json → scenes[].visual_spec.layers[]`)
+```json
+{"figure": "lupa_alto_em", "params": {"width": 300}, "x": 540, "y": 1135,
+ "at": "@lupa", "enter": "pop", "sfx": "pop",
+ "motion": [{"at": "@esconder", "scale": 1.3, "dur": 0.45, "ease": "back"}]}
+```
+Tela 1080x1920: título em y≈250, palco entre y≈420 e 1450, legenda em y≈1610.
+
+## `animatic.py`: rascunho de tempo e roteiro
+Cartelas com prompt e legenda; útil para conferir ritmo ou montar o vídeo à mão.
 
 O animatic transforma `storyboard.json` em:
 - `animatic.mp4`: cartelas 1080x1920 com texto de tela, área reservada para a imagem
@@ -25,7 +48,7 @@ Enquanto o status for `draft`, toda cartela leva a faixa **RASCUNHO · NÃO PUBL
 3. Produza as imagens de cada cena seguindo `kit-producao.md` (prompt + "Não pode").
 4. Monte no editor usando o animatic como trilha-guia e o `legendas.srt`.
 
-## Depois (v1.1+): gerador completo
-TTS + imagens por `visual_prompt` + overlay de selo e aviso de IA → MP4 final, com controle
-de custo por API. Chaves só por variável de ambiente (`.env.example`). Nunca gerar rosto ou
+## Depois da validação com público
+Entram APIs pagas (imagens realistas a partir de `visual_prompt`, vozes premium) como
+novas figuras ou vozes do mesmo motor, com controle de custo por API. Chaves só por variável de ambiente (`.env.example`). Nunca gerar rosto ou
 voz de pessoa real.
