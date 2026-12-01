@@ -921,3 +921,114 @@ def seasonings(size: int = 360):
         p.line([(x, y + 60 * s), (x + math.sin(a) * 30 * s, y)], "#15803d", 6 * s)
         p.ellipse(x + math.sin(a) * 30 * s - 20 * s, y - 14 * s, x + math.sin(a) * 30 * s + 20 * s, y + 14 * s, fill="green")
     return p.done()
+
+
+# ======================= fotônica (metáforas visuais, não diagramas de engenharia) =======================
+# Simplificações deliberadas: "dois caminhos possíveis para a luz" e "um sinal elétrico escolhe o
+# caminho". Não representam a geometria real de nenhum dispositivo da tese (AGENTS.md, regra 5).
+
+CORE, GOLD = "#67e8f9", "#fbbf24"
+
+
+def _bezier(p0, p1, p2, p3, n=40):
+    pts = []
+    for k in range(n + 1):
+        t = k / n
+        a, b, c, d = (1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t ** 2 * (1 - t), t ** 3
+        pts.append((a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]))
+    return pts
+
+
+def _pulse(p: Pen, x, y, r):
+    """Pulso de luz: núcleo claro com halo em camadas."""
+    for k, a in ((3.2, "22"), (2.3, "44"), (1.6, "88")):
+        p.circle(x, y, r * k, fill=CORE + a)
+    p.circle(x, y, r, fill="#ecfeff")
+
+
+def _cladding(p: Pen, paths, w: float, col: str = "#38bdf8", alpha: float = .35):
+    """Halo translúcido dos canais, desenhado opaco numa camada à parte e composto uma só vez
+    (senão as pontas arredondadas sobrepostas formam manchas)."""
+    q = Pen(p.w, p.h)
+    for pts in paths:
+        q.line(pts, col, w)
+    a = q.img.getchannel("A").point(lambda v: int(v * alpha))
+    q.img.putalpha(a)
+    p.img.alpha_composite(q.img)
+
+
+def _guides(p: Pen, paths_lit, w: float, dark: str = "#155e75"):
+    _cladding(p, [pts for pts, _ in paths_lit], w * 3.2)
+    for pts, lit in sorted(paths_lit, key=lambda t: t[1]):  # acesos por cima
+        p.line(pts, CORE if lit else dark, w)
+
+
+@figure("y_junction")
+def y_junction(width: int = 560, active: str = "none", pulse: bool = True):
+    """Canal de luz que se divide em dois (vista de cima, luz sobe). active: 'left', 'right' ou 'none'."""
+    w, h = width, int(width * 1.25)
+    s = width / 560
+    p = Pen(w, h)
+    cx, split = w / 2, h * .55
+    stem = [(cx, h - 30 * s), (cx, split)]
+    left = _bezier((cx, split), (cx, split - 140 * s), (w * .2, h * .32), (w * .2, 40 * s))
+    right = _bezier((cx, split), (cx, split - 140 * s), (w * .8, h * .32), (w * .8, 40 * s))
+    gw = 14 * s
+    _guides(p, [(stem, True), (left, active == "left"), (right, active == "right")], gw)
+    if pulse:
+        if active in ("left", "right"):
+            path = left if active == "left" else right
+            x, y = path[int(len(path) * .7)]
+        else:
+            x, y = cx, (h - 30 * s + split) / 2
+        _pulse(p, x, y, 13 * s)
+    return p.done()
+
+
+@figure("ln_chip")
+def ln_chip(width: int = 680, state: str = "off", pulse: bool = True):
+    """Cristal de niobato de lítio em perspectiva, com canal em Y e eletrodos dourados.
+
+    state: 'idle' (sem luz), 'off' (sem sinal: luz segue pelo ramo de trás) ou
+    'on' (sinal elétrico ligado: eletrodos acesos e a luz troca para o ramo da frente).
+    """
+    s = width / 680
+    L, D, T = 520 * s, 300 * s, 54 * s           # comprimento, profundidade, espessura
+    kx, ky = .55, .42                             # projeção oblíqua da profundidade
+    w, h = int(L + D * kx + 40 * s), int(D * ky + T + 80 * s)
+    p = Pen(w, h)
+    ox, oy = 20 * s, h - T - 30 * s
+
+    def P(u, v):  # u: ao longo do chip (0-1); v: da borda da frente (0) à de trás (1)
+        return (ox + u * L + v * D * kx, oy - v * D * ky)
+
+    def quad(u0, u1, v0, v1):
+        return [P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)]
+
+    # corpo do cristal: faces da frente e da lateral, depois o topo
+    p.poly([P(0, 0), P(1, 0), (P(1, 0)[0], P(1, 0)[1] + T), (P(0, 0)[0], P(0, 0)[1] + T)], fill="#7dd3fc")
+    p.poly([P(1, 0), P(1, 1), (P(1, 1)[0], P(1, 1)[1] + T), (P(1, 0)[0], P(1, 0)[1] + T)], fill="#38bdf8")
+    p.poly(quad(0, 1, 0, 1), fill="#bae6fd", outline="#ffffff", width=3 * s)
+    # brilho de cristal
+    p.poly([P(.08, .9), P(.3, .9), P(.18, .62), P(.02, .62)], fill="#ffffff55")
+
+    # canal em Y sobre o topo
+    split = (.38, .5)
+    stem = [P(.02, .5), P(*split)]
+    front = [P(u, v) for u, v in _bezier(split, (.55, .5), (.6, .24), (.98, .24))]
+    back = [P(u, v) for u, v in _bezier(split, (.55, .5), (.6, .76), (.98, .76))]
+    lit_front, lit_back = state == "on", state == "off"
+    gw = 9 * s
+    _guides(p, [(stem, state != "idle"), (front, lit_front), (back, lit_back)], gw, dark="#0e7490")
+
+    # eletrodos dourados ao longo do ramo da frente
+    gold = GOLD if state == "on" else "#a16207"
+    for v0, v1 in ((.08, .16), (.32, .40)):
+        if state == "on":
+            p.poly(quad(.64, .94, v0 - .04, v1 + .04), fill=GOLD + "44")
+        p.poly(quad(.64, .94, v0, v1), fill=gold, outline="#fde68a" if state == "on" else None, width=2 * s)
+
+    if pulse and state != "idle":
+        x, y = (front if lit_front else back)[int(len(front) * .85)]
+        _pulse(p, x, y, 10 * s)
+    return p.done()
