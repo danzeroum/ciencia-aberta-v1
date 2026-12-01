@@ -241,7 +241,8 @@ def build(ep_dir: Path, out_root: Path, audio: Path | None = None) -> Path:
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list_file]
     if audio:
         cmd += ["-i", str(audio), "-c:a", "aac", "-shortest"]
-    cmd += ["-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "28",
+    # -t fixa a duração: versões do ffmpeg divergem no tempo do último quadro do concat.
+    cmd += ["-t", f"{cues[-1].end:.3f}", "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "28",
             "-movflags", "+faststart", str(out / "animatic.mp4")]
     subprocess.run(cmd, check=True)
     Path(list_file).unlink(missing_ok=True)
