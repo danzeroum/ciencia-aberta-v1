@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "id": "teste-da-cozinha",
+  "title": "O teste da cozinha: como reconhecer um ultraprocessado",
+  "area": "consumo",
+  "source": {
+    "work_type": "guia_oficial",
+    "work_title": "Guia Alimentar para a População Brasileira (2ª ed., 2014)",
+    "author": "Ministério da Saúde",
+    "institution": "Ministério da Saúde",
+    "year": 2014,
+    "source_url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf",
+    "doi": null,
+    "verified": false
+  },
+  "pedagogy": {
+    "macro_hook": "A lupa não responde a uma pergunta: isso é comida de verdade ou ultraprocessado?",
+    "micro_metaphor": "O teste da cozinha: se a lista tem ingrediente que você nunca usaria em casa (aromatizante, corante, emulsificante), é sinal de ultraprocessado.",
+    "macro_impact": "Lupa (excesso de 3 nutrientes) + teste da cozinha (grau de processamento) formam o kit completo de leitura do rótulo.",
+    "target_duration_sec": 69
+  },
+  "review": {
+    "status": "draft",
+    "reviewers": [],
+    "history": [
+      {
+        "date": "2026-12-01",
+        "status": "draft",
+        "note": "Parte 5 da série da Lupa (depois de disfarces-do-acucar)."
+      }
+    ]
+  },
+  "fact_check": [
+    {
+      "claim": "O Guia Alimentar classifica os alimentos em quatro categorias: in natura ou minimamente processados; ingredientes culinários (óleos, gorduras, sal e açúcar); processados; e ultraprocessados.",
+      "evidence": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf (capítulo 2).",
+      "status": "pending"
+    },
+    {
+      "claim": "Exemplos: milho (in natura), milho em conserva (processado), salgadinho de pacote (ultraprocessado).",
+      "evidence": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf (capítulo 2, exemplos de conservas e de salgadinhos de pacote). Conferir se o Guia usa exatamente esses exemplos.",
+      "status": "pending"
+    },
+    {
+      "claim": "Ultraprocessados são formulações industriais feitas total ou majoritariamente de substâncias extraídas de alimentos, com aditivos como corantes, aromatizantes e realçadores de sabor.",
+      "evidence": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf (definição de alimentos ultraprocessados).",
+      "status": "pending"
+    },
+    {
+      "claim": "Ingredientes de nome pouco familiar, que não se usam em preparações culinárias, são sinal de ultraprocessado.",
+      "evidence": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf (capítulo 2, como distinguir ultraprocessados pela lista de ingredientes).",
+      "status": "pending"
+    },
+    {
+      "claim": "Um produto pode não ter lupa e ser ultraprocessado, porque a lupa avalia só açúcar adicionado, gordura saturada e sódio.",
+      "evidence": "RDC 429/2020 e IN 75/2020 (escopo da lupa) + Guia Alimentar (definição de ultraprocessado).",
+      "status": "pending"
+    },
+    {
+      "claim": "O Guia recomenda evitar ultraprocessados e fazer de alimentos in natura ou minimamente processados a base da alimentação.",
+      "evidence": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf (regra de ouro e dez passos).",
+      "status": "pending"
+    }
+  ],
+  "production": {
+    "ai_generated_media": true,
+    "captions_required": true
+  },
+  "created_at": "2026-12-01T22:00:00-03:00",
+  "updated_at": "2026-12-01T22:00:00-03:00"
+}

@@ -1,0 +1,622 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "teste-da-cozinha",
+  "aspect_ratio": "9:16",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "act": "macro_open",
+      "duration_sec": 9,
+      "narration": "A lupa foi nossa guia até aqui, mas ela não responde a uma pergunta: isso é comida de verdade ou ultraprocessado? Hoje, o teste da cozinha.",
+      "on_screen_text": "O teste da cozinha",
+      "visual_type": "metaphor",
+      "visual_prompt": "Lupa no centro; balão com a pergunta; panela surge como 'teste da cozinha'.",
+      "scientific_guardrail": "Sem demonizar alimentos; tom de curiosidade.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Parte 5 · série da Lupa",
+              "bg": "paper",
+              "size": 34
+            },
+            "y": 440,
+            "at": 0.2,
+            "enter": "pop"
+          },
+          {
+            "figure": "lupa_alto_em",
+            "params": {
+              "width": 340
+            },
+            "y": 760,
+            "at": "@lupa",
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@cozinha-0.2"
+          },
+          {
+            "figure": "bubble",
+            "params": {
+              "text": "Comida de verdade ou ultraprocessado?"
+            },
+            "y": 1120,
+            "at": "@pergunta",
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@cozinha-0.2"
+          },
+          {
+            "figure": "pan",
+            "params": {},
+            "y": 900,
+            "at": "@cozinha",
+            "enter": "pop",
+            "sfx": "ding",
+            "loop": "float"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 2,
+      "act": "micro_phenomenon",
+      "duration_sec": 14,
+      "narration": "O Guia Alimentar divide os alimentos em quatro grupos: in natura, como o milho; ingredientes culinários, como óleo e sal; processados, como milho em conserva; e ultraprocessados, como salgadinho de pacote.",
+      "on_screen_text": "Os 4 grupos do Guia Alimentar",
+      "visual_type": "metaphor",
+      "visual_prompt": "Grade 2x2: espiga de milho, óleo e sal, lata de milho, pacote de salgadinho, cada um com o nome do grupo.",
+      "scientific_guardrail": "Usar exemplos do próprio Guia; ultraprocessado não é 'veneno', é categoria de processamento.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "corn",
+            "params": {},
+            "x": 290,
+            "y": 700,
+            "scale": 0.9,
+            "at": "@natura",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "1. in natura",
+              "bg": "paper",
+              "size": 32
+            },
+            "x": 290,
+            "y": 895,
+            "at": "@natura+0.15",
+            "enter": "pop"
+          },
+          {
+            "figure": "oil_bottle",
+            "params": {},
+            "x": 790,
+            "y": 700,
+            "scale": 0.9,
+            "at": "@culinários",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "2. ingredientes culinários",
+              "bg": "paper",
+              "size": 32
+            },
+            "x": 790,
+            "y": 895,
+            "at": "@culinários+0.15",
+            "enter": "pop"
+          },
+          {
+            "figure": "can",
+            "params": {},
+            "x": 290,
+            "y": 1140,
+            "scale": 0.9,
+            "at": "@processados",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "3. processados",
+              "bg": "paper",
+              "size": 32
+            },
+            "x": 290,
+            "y": 1335,
+            "at": "@processados+0.15",
+            "enter": "pop"
+          },
+          {
+            "figure": "package",
+            "params": {
+              "label": "SALGADINHO",
+              "color": "orange",
+              "seed": 41
+            },
+            "x": 790,
+            "y": 1140,
+            "scale": 0.48,
+            "at": "@ultraprocessados",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "4. ultraprocessados",
+              "bg": "paper",
+              "size": 32
+            },
+            "x": 790,
+            "y": 1335,
+            "at": "@ultraprocessados+0.15",
+            "enter": "pop"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 3,
+      "act": "micro_phenomenon",
+      "duration_sec": 10,
+      "narration": "Ultraprocessados são formulações industriais, com substâncias extraídas de alimentos e aditivos como corantes, aromatizantes e realçadores de sabor.",
+      "on_screen_text": "O que é ultraprocessado",
+      "visual_type": "metaphor",
+      "visual_prompt": "Fábrica estilizada; etiquetas de aditivos saindo dela.",
+      "scientific_guardrail": "Não dizer que aditivos são proibidos ou perigosos: são permitidos; o ponto é reconhecer o tipo de produto.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "factory",
+            "params": {},
+            "y": 780,
+            "at": "@formulações",
+            "enter": "slide_up",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "substâncias extraídas de alimentos",
+              "bg": "paper",
+              "size": 34
+            },
+            "y": 1030,
+            "at": "@substâncias",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "corantes",
+              "bg": "pink",
+              "fg": "paper",
+              "size": 38
+            },
+            "x": 250,
+            "y": 1200,
+            "at": "@corantes",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "aromatizantes",
+              "bg": "purple",
+              "fg": "paper",
+              "size": 38
+            },
+            "x": 760,
+            "y": 1200,
+            "at": "@aromatizantes",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "realçadores de sabor",
+              "bg": "orange",
+              "fg": "paper",
+              "size": 38
+            },
+            "y": 1350,
+            "at": "@realçadores",
+            "enter": "pop",
+            "sfx": "pop"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 4,
+      "act": "micro_phenomenon",
+      "duration_sec": 11,
+      "narration": "O teste da cozinha: leia a lista. Tem ingrediente que você não usaria em casa, como aromatizante, corante ou emulsificante? Sinal de ultraprocessado.",
+      "on_screen_text": "O teste: você usaria isso em casa?",
+      "visual_type": "metaphor",
+      "visual_prompt": "Lista de ingredientes com os aditivos destacados; panela com balão 'na sua cozinha?'.",
+      "scientific_guardrail": "Heurística do Guia, não definição legal; lista genérica, sem produto real.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "ingredients_card",
+            "params": {
+              "items": [
+                "Farinha de milho",
+                "Óleo vegetal",
+                "Realçador de sabor",
+                "Aromatizante",
+                "Corante",
+                "Emulsificante"
+              ],
+              "width": 620
+            },
+            "y": 860,
+            "at": "@lista",
+            "enter": "slide_up",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "ingredients_card",
+            "params": {
+              "items": [
+                "Farinha de milho",
+                "Óleo vegetal",
+                "Realçador de sabor",
+                "Aromatizante",
+                "Corante",
+                "Emulsificante"
+              ],
+              "width": 620,
+              "highlight": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "highlight_color": "pink"
+            },
+            "y": 860,
+            "at": "@aromatizante",
+            "enter": "fade",
+            "enter_dur": 0.3,
+            "sfx": "pop"
+          },
+          {
+            "figure": "bubble",
+            "params": {
+              "text": "Tem isso na sua cozinha?",
+              "tail": "right"
+            },
+            "x": 700,
+            "y": 430,
+            "at": "@casa",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "sinal de ultraprocessado",
+              "bg": "red",
+              "fg": "paper",
+              "icon": "warn",
+              "size": 40
+            },
+            "y": 1360,
+            "at": "@Sinal",
+            "enter": "pop",
+            "sfx": "ding"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 5,
+      "act": "micro_phenomenon",
+      "duration_sec": 10,
+      "narration": "Atenção: um produto pode não ter lupa e ainda ser ultraprocessado. A lupa olha só três nutrientes; o teste da cozinha olha o alimento inteiro.",
+      "on_screen_text": "Sem lupa ≠ comida de verdade",
+      "visual_type": "metaphor",
+      "visual_prompt": "Pacote genérico sem lupa com selo de alerta 'ultraprocessado'; três ícones de nutrientes x o alimento inteiro.",
+      "scientific_guardrail": "Não citar marcas nem categorias específicas de bebida diet/zero.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "package",
+            "params": {
+              "label": "LANCHINHO",
+              "color": "blue",
+              "seed": 51
+            },
+            "x": 540,
+            "y": 800,
+            "scale": 0.8,
+            "at": 0.2,
+            "enter": "slide_up",
+            "sfx": "whoosh",
+            "exit_at": "@três-0.2"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "sem lupa",
+              "bg": "paper",
+              "icon": "check",
+              "size": 38
+            },
+            "x": 540,
+            "y": 480,
+            "at": "@lupa",
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@três-0.2"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "mas ultraprocessado",
+              "bg": "red",
+              "fg": "paper",
+              "icon": "warn",
+              "size": 40
+            },
+            "x": 540,
+            "y": 1130,
+            "at": "@ultraprocessado",
+            "enter": "pop",
+            "sfx": "ding",
+            "exit_at": "@três-0.2"
+          },
+          {
+            "figure": "nutrient_icon",
+            "params": {
+              "kind": "sugar",
+              "label": ""
+            },
+            "x": 250,
+            "y": 720,
+            "scale": 0.6,
+            "at": "@três",
+            "enter": "pop"
+          },
+          {
+            "figure": "nutrient_icon",
+            "params": {
+              "kind": "fat",
+              "label": ""
+            },
+            "x": 540,
+            "y": 720,
+            "scale": 0.6,
+            "at": "@três+0.1",
+            "enter": "pop"
+          },
+          {
+            "figure": "nutrient_icon",
+            "params": {
+              "kind": "salt",
+              "label": ""
+            },
+            "x": 830,
+            "y": 720,
+            "scale": 0.6,
+            "at": "@três+0.2",
+            "enter": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "lupa: 3 nutrientes",
+              "bg": "paper",
+              "size": 38
+            },
+            "y": 930,
+            "at": "@três+0.3",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "teste da cozinha: o alimento inteiro",
+              "bg": "yellow",
+              "size": 38
+            },
+            "y": 1150,
+            "at": "@inteiro",
+            "enter": "pop",
+            "sfx": "ding"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 6,
+      "act": "macro_close",
+      "duration_sec": 9,
+      "narration": "Por isso o Guia recomenda evitar ultraprocessados e ter a comida de verdade como base. Lupa e teste da cozinha: o kit completo.",
+      "on_screen_text": "O kit completo",
+      "visual_type": "metaphor",
+      "visual_prompt": "Prato de comida de verdade; checklist com as duas ferramentas.",
+      "scientific_guardrail": "Tom de autonomia, sem culpa.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Guia Alimentar recomenda",
+              "bg": "paper",
+              "size": 38
+            },
+            "y": 650,
+            "at": "@Guia",
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@comida-0.2"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "evitar ultraprocessados",
+              "bg": "red",
+              "fg": "paper",
+              "icon": "x",
+              "size": 40
+            },
+            "y": 830,
+            "at": "@evitar",
+            "enter": "pop",
+            "sfx": "ding",
+            "exit_at": "@comida-0.2"
+          },
+          {
+            "figure": "plate_food",
+            "params": {},
+            "y": 820,
+            "scale": 0.9,
+            "at": "@comida",
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@Lupa-0.2"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "comida de verdade na base",
+              "bg": "green",
+              "fg": "paper",
+              "icon": "check",
+              "size": 38
+            },
+            "y": 1130,
+            "at": "@base",
+            "enter": "pop",
+            "sfx": "ding",
+            "exit_at": "@Lupa-0.2"
+          },
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "Lupa: excesso de 3 nutrientes",
+              "checked": true,
+              "size": 42
+            },
+            "y": 720,
+            "at": "@Lupa",
+            "enter": "slide_left",
+            "sfx": "ding"
+          },
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "Teste da cozinha",
+              "checked": true,
+              "size": 42
+            },
+            "y": 900,
+            "at": "@teste",
+            "enter": "slide_left",
+            "sfx": "ding"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "kit completo",
+              "bg": "yellow",
+              "size": 44
+            },
+            "y": 1130,
+            "at": "@kit",
+            "enter": "pop",
+            "sfx": "pop"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 7,
+      "act": "macro_close",
+      "duration_sec": 6,
+      "narration": "Os quatro grupos estão no Guia Alimentar, do Ministério da Saúde. O link está na descrição.",
+      "on_screen_text": "Fonte",
+      "visual_type": "text_overlay",
+      "visual_prompt": "Cartão do Guia Alimentar e chamada para a descrição.",
+      "scientific_guardrail": "Citar a fonte como publicada; aviso de conteúdo educativo.",
+      "visual_spec": {
+        "headline": false,
+        "layers": [
+          {
+            "figure": "text",
+            "params": {
+              "text": "Fonte oficial",
+              "size": 72
+            },
+            "y": 420,
+            "at": 0.15,
+            "enter": "slide_down"
+          },
+          {
+            "figure": "doc_card",
+            "params": {
+              "title": "Guia Alimentar",
+              "subtitle": "Ministério da Saúde · 2014"
+            },
+            "y": 700,
+            "at": "@Guia",
+            "enter": "slide_left",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "link na descrição"
+            },
+            "y": 930,
+            "at": "@link",
+            "enter": "pop",
+            "sfx": "ding"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Série da Lupa: Partes 1 a 5",
+              "bg": "paper",
+              "icon": "check",
+              "size": 34
+            },
+            "y": 1100,
+            "at": "@link+0.4",
+            "enter": "pop"
+          },
+          {
+            "figure": "text",
+            "params": {
+              "text": "Conteúdo educativo. Não substitui orientação de profissional de saúde.",
+              "size": 30,
+              "weight": "semibold",
+              "color": "#cbd5e1",
+              "max_width": 820
+            },
+            "y": 1330,
+            "at": 0.6,
+            "enter": "fade"
+          }
+        ]
+      }
+    }
+  ]
+}

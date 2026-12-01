@@ -1005,3 +1005,73 @@ def nutrition_table(rows: list[list[str]] = (["Valor energético", "450 kcal"], 
         p.rect(20, y + rh - 2, width - 20, y + rh, fill="#cbd5e1")
     p.text(width / 2, h - 34, "valores ilustrativos", 26, fill="#64748b", weight="medium")
     return p.done()
+
+
+# ======================= grupos de alimentos (Guia Alimentar) =======================
+
+@figure("corn")
+def corn(size: int = 300):
+    """Milho na espiga (alimento in natura)."""
+    s = size / 300
+    p = Pen(size, size)
+    cx = size / 2
+    p.poly([(cx - 20 * s, 270 * s), (cx - 95 * s, 120 * s), (cx - 60 * s, 60 * s), (cx - 8 * s, 230 * s)], fill="green")
+    p.poly([(cx + 20 * s, 270 * s), (cx + 95 * s, 120 * s), (cx + 60 * s, 60 * s), (cx + 8 * s, 230 * s)], fill="#16a34a")
+    p.ellipse(cx - 46 * s, 20 * s, cx + 46 * s, 250 * s, fill="yellow")
+    for row in range(9):
+        for col in range(-2, 3):
+            x, y = cx + col * 17 * s, 48 * s + row * 22 * s
+            if abs(col) == 2 and row in (0, 8):
+                continue
+            p.ellipse(x - 7 * s, y - 9 * s, x + 7 * s, y + 9 * s, fill="#eab308")
+    return p.done()
+
+
+@figure("oil_bottle")
+def oil_bottle(size: int = 300):
+    """Garrafa de óleo + saleiro: ingredientes culinários."""
+    s = size / 300
+    p = Pen(size, size)
+    p.rrect(70 * s, 20 * s, 110 * s, 60 * s, 8 * s, fill="#64748b")
+    p.poly([(75 * s, 60 * s), (105 * s, 60 * s), (140 * s, 110 * s), (140 * s, 280 * s), (40 * s, 280 * s), (40 * s, 110 * s)],
+           fill="#fde68a", outline="paper", width=5 * s)
+    p.rect(46 * s, 150 * s, 134 * s, 274 * s, fill="#facc15")
+    p.rrect(52 * s, 170 * s, 128 * s, 220 * s, 10 * s, fill="paper")
+    p.text(90 * s, 196 * s, "ÓLEO", 24 * s, fill="ink", weight="extrabold")
+    p.rrect(175 * s, 150 * s, 255 * s, 280 * s, 22 * s, fill="paper", outline="ink", width=5 * s)
+    p.ellipse(172 * s, 112 * s, 258 * s, 172 * s, fill="#cbd5e1", outline="ink", width=5 * s)
+    p.text(215 * s, 222 * s, "SAL", 26 * s, fill="ink", weight="extrabold")
+    return p.done()
+
+
+@figure("can")
+def can(size: int = 300, label: str = "MILHO"):
+    """Lata de conserva genérica (alimento processado)."""
+    s = size / 300
+    p = Pen(size, size)
+    p.rrect(60 * s, 40 * s, 240 * s, 280 * s, 20 * s, fill="#cbd5e1")
+    p.ellipse(60 * s, 22 * s, 240 * s, 62 * s, fill="#e2e8f0", outline="#94a3b8", width=4 * s)
+    p.rect(60 * s, 100 * s, 240 * s, 220 * s, fill="green")
+    p.circle(150 * s, 140 * s, 26 * s, fill="yellow")
+    p.text(150 * s, 196 * s, label, 30 * s, fill="paper", weight="extrabold")
+    for y in (90, 230):
+        p.rect(60 * s, y * s, 240 * s, (y + 6) * s, fill="#94a3b8")
+    return p.done()
+
+
+@figure("factory")
+def factory(size: int = 420):
+    """Fábrica estilizada (formulação industrial)."""
+    s = size / 420
+    p = Pen(size, int(size * .8))
+    p.rect(250 * s, 30 * s, 290 * s, 200 * s, fill="#64748b")
+    p.rect(320 * s, 60 * s, 355 * s, 200 * s, fill="#64748b")
+    for k, (x, y, r) in enumerate(((270, 20, 18), (290, 0, 14), (338, 46, 15))):
+        p.circle(x * s, max(y, 8) * s, r * s, fill="#e2e8f0")
+    p.poly([(20 * s, 330 * s), (20 * s, 170 * s), (110 * s, 120 * s), (110 * s, 170 * s), (200 * s, 120 * s), (200 * s, 170 * s),
+            (290 * s, 120 * s), (290 * s, 170 * s), (400 * s, 170 * s), (400 * s, 330 * s)], fill="#94a3b8")
+    for k in range(4):
+        x = (50 + k * 90) * s
+        p.rrect(x, 210 * s, x + 50 * s, 260 * s, 8 * s, fill="sky")
+    p.rrect(170 * s, 270 * s, 240 * s, 330 * s, 6 * s, fill="#475569")
+    return p.done()
