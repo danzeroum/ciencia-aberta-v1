@@ -23,7 +23,16 @@
     "status": "draft",
     "reviewers": [],
     "history": [
-      { "date": "2026-12-01", "status": "draft", "note": "Piloto da porta do bolso criado para testar o mesmo formato fora de teses." }
+      {
+        "date": "2026-12-01",
+        "status": "draft",
+        "note": "Piloto da porta do bolso criado para testar o mesmo formato fora de teses."
+      },
+      {
+        "date": "2026-12-01",
+        "status": "draft",
+        "note": "Fact-check ampliado: verificar vigência das normas, pois há revisão regulatória em curso desde 2025."
+      }
     ]
   },
   "fact_check": [
@@ -34,7 +43,7 @@
     },
     {
       "claim": "Os limites são calculados por 100 g (sólidos) ou 100 mL (líquidos).",
-      "evidence": "IN 75/2020, Anexo XV.",
+      "evidence": "IN 75/2020, art. 16 remete ao Anexo XV (limites por 100 g ou 100 mL). Texto: https://antigo.anvisa.gov.br/documents/10181/3882585/%283%29IN_75_2020_COMP.pdf/e5a331f2-86db-4bc8-9f39-afb6c1d7e19f",
       "status": "pending"
     },
     {
@@ -44,7 +53,12 @@
     },
     {
       "claim": "A lista de ingredientes vem em ordem decrescente de quantidade.",
-      "evidence": "TODO: citar a norma vigente de rotulagem geral de alimentos embalados (Anvisa) e o artigo exato.",
+      "evidence": "Regra citada por checklist municipal como IN 22/2005; a norma geral vigente é a RDC 727/2022 (https://antigo.anvisa.gov.br/documents/10181/6503668/(1)RDC_727_2022_COMP.pdf/8167fbac-395a-4189-ab43-024e4d3aa667). Localizar o artigo exato.",
+      "status": "pending"
+    },
+    {
+      "claim": "RDC 429/2020 e IN 75/2020 seguem vigentes sem alteração da lupa na data de publicação do vídeo.",
+      "evidence": "Anvisa abriu em 2025 consulta pública para revisar a rotulagem nutricional e a RDC 727/2022 (minutas em gov.br/anvisa, notícias 2025; diálogos setoriais 2026). Conferir situação atual antes de publicar.",
       "status": "pending"
     }
   ],
@@ -53,5 +67,5 @@
     "captions_required": true
   },
   "created_at": "2026-12-01T14:00:00-03:00",
-  "updated_at": "2026-12-01T14:00:00-03:00"
+  "updated_at": "2026-12-01T16:00:00-03:00"
 }

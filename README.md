@@ -22,6 +22,7 @@ pip install -r requirements.txt
 python src/review/validate.py
 python -m pytest -q
 python src/web/build.py --include-drafts   # abre dist/index.html
+python src/media/animatic.py content/consumo/lupa-rotulagem-frontal   # vídeo-rascunho em out/
 ```
 
 ## Estrutura

@@ -83,5 +83,6 @@ provar que o formato funciona.
 ## 5. Próximos passos sugeridos
 1. Contatar o autor do piloto de física (consentimento + revisão do roteiro).
 2. Conferir o Anexo XV da IN 75/2020 e fechar o `fact_check` do piloto de consumo.
-3. Implementar `src/media/` (storyboard → narração + imagens + legenda → MP4) para produzir os 2 pilotos.
+3. ~~Implementar `src/media/`~~ Feito como **animatic** (rascunho de vídeo + SRT + kit de produção). O primeiro vídeo é montado à mão; o gerador completo só entra depois do item 3.4.
+3a. Piloto de consumo: confirmar se RDC 429/2020 e IN 75/2020 seguem vigentes (a Anvisa abriu consulta pública de revisão em 2025).
 4. Publicar e medir pelos critérios do item 3.4.
