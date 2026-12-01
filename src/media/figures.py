@@ -508,7 +508,9 @@ def starburst(text: str = "SUPER\nCROCANTE!", fill: str = "yellow", fg: str = "r
             c + (c - 4 if k % 2 == 0 else c * .78) * math.sin(math.pi * k / spikes)) for k in range(spikes * 2)]
     p.poly(pts, fill=fill)
     lines = text.split("\n")
-    fs = size * .13
+    fs = size * .2
+    while fs > 8 and max(p.text_w(l, fs) for l in lines) > size * .6:
+        fs -= 1
     for i, ln in enumerate(lines):
         p.text(c, c + (i - (len(lines) - 1) / 2) * fs * 1.1, ln, fs, fill=fg, weight="extrabold")
     return p.done()
@@ -820,4 +822,102 @@ def body(size: int = 520, color_: str = "#334155", **kw):
     p.rrect(cx - 120 * s, 160 * s, cx + 120 * s, 470 * s, 90 * s, fill=c)
     for dx in (-1, 1):
         p.line([(cx + dx * 110 * s, 200 * s), (cx + dx * 165 * s, 400 * s)], c, 56 * s)
+    return p.done()
+
+
+# ======================= comida de verdade e cozinha =======================
+
+@figure("water_glass")
+def water_glass(size: int = 300):
+    """Copo de água."""
+    s = size / 300
+    p = Pen(size, int(size * 1.4))
+    top, bot = 70 * s, 400 * s
+    p.poly([(40 * s, top), (260 * s, top), (235 * s, bot), (65 * s, bot)], fill="#e0f2fe", outline="paper", width=6 * s)
+    p.poly([(50 * s, 140 * s), (250 * s, 140 * s), (235 * s, bot - 6 * s), (65 * s, bot - 6 * s)], fill="#7dd3fc")
+    p.ellipse(50 * s, 128 * s, 250 * s, 152 * s, fill="#bae6fd")
+    p.poly([(60 * s, top + 10 * s), (80 * s, top + 10 * s), (95 * s, bot - 20 * s), (82 * s, bot - 20 * s)], fill="#ffffff66")
+    return p.done()
+
+
+@figure("fruit")
+def fruit(kind: str = "apple", size: int = 200):
+    """Fruta: apple | banana | orange."""
+    s = size / 200
+    p = Pen(size, size)
+    c = size / 2
+    if kind == "apple":
+        p.circle(c - 28 * s, c + 12 * s, 62 * s, fill="red")
+        p.circle(c + 28 * s, c + 12 * s, 62 * s, fill="red")
+        p.line([(c, c - 50 * s), (c + 8 * s, c - 84 * s)], "brown", 9 * s)
+        p.ellipse(c + 10 * s, c - 86 * s, c + 58 * s, c - 60 * s, fill="green")
+        p.ellipse(c - 60 * s, c - 20 * s, c - 34 * s, c + 14 * s, fill="#ffffff66")
+    elif kind == "banana":
+        p.arc(c - 80 * s, c - 120 * s, c + 80 * s, c + 70 * s, 20, 160, "yellow", 46 * s)
+        p.circle(c + 76 * s, c + 3 * s, 8 * s, fill="brown")
+    else:
+        p.circle(c, c + 6 * s, 78 * s, fill="orange")
+        for k in range(8):
+            a = 2 * math.pi * k / 8
+            p.circle(c + math.cos(a) * 40 * s, c + 6 * s + math.sin(a) * 40 * s, 4 * s, fill="#fdba74")
+        p.ellipse(c - 6 * s, c - 92 * s, c + 40 * s, c - 66 * s, fill="green")
+    return p.done()
+
+
+@figure("egg")
+def egg(size: int = 200):
+    """Ovo frito (visto de cima)."""
+    s = size / 200
+    p = Pen(size, size)
+    rnd = random.Random(3)
+    pts = []
+    for k in range(24):
+        a = 2 * math.pi * k / 24
+        r = 82 * s * (1 + rnd.uniform(-.1, .1))
+        pts.append((size / 2 + math.cos(a) * r, size / 2 + math.sin(a) * r * .85))
+    p.poly(pts, fill="paper")
+    p.circle(size / 2 + 6 * s, size / 2 - 4 * s, 34 * s, fill="#f59e0b")
+    p.circle(size / 2 - 4 * s, size / 2 - 14 * s, 9 * s, fill="#fde68a")
+    return p.done()
+
+
+@figure("pan")
+def pan(size: int = 420):
+    """Panela no fogo: comida feita em casa."""
+    s = size / 420
+    p = Pen(size, int(size * .8))
+    for k, dx in enumerate((-60, 0, 60)):
+        x = size / 2 + dx * s
+        p.line([(x, 70 * s), (x + 14 * s, 40 * s), (x, 10 * s)], "#e2e8f0", 9 * s)
+    p.rrect(30 * s, 110 * s, 390 * s, 128 * s, 9 * s, fill="#475569")
+    p.rrect(60 * s, 124 * s, 360 * s, 290 * s, 40 * s, fill="#94a3b8")
+    p.rrect(10 * s, 150 * s, 66 * s, 172 * s, 10 * s, fill="#475569")
+    p.rrect(354 * s, 150 * s, 410 * s, 172 * s, 10 * s, fill="#475569")
+    for k in range(5):
+        x = (110 + k * 50) * s
+        p.poly([(x - 18 * s, 330 * s), (x, 296 * s), (x + 18 * s, 330 * s)], fill="orange")
+    return p.done()
+
+
+@figure("seasonings")
+def seasonings(size: int = 360):
+    """Temperos naturais: alho, cebola e ervas."""
+    s = size / 360
+    p = Pen(size, int(size * .8))
+    # cebola
+    cx, cy = 110 * s, 170 * s
+    p.ellipse(cx - 80 * s, cy - 76 * s, cx + 80 * s, cy + 84 * s, fill="#c084fc")
+    for k in (-40, 0, 40):
+        p.arc(cx - 50 * s + k * s * .3, cy - 70 * s, cx + 50 * s + k * s * .3, cy + 80 * s, 250, 290, "#a855f7", 5 * s)
+    p.poly([(cx - 12 * s, cy - 74 * s), (cx, cy - 118 * s), (cx + 12 * s, cy - 74 * s)], fill="#a16207")
+    # alho
+    gx, gy = 250 * s, 190 * s
+    for dx in (-36, 0, 36):
+        p.ellipse(gx + dx * s - 34 * s, gy - 60 * s, gx + dx * s + 34 * s, gy + 60 * s, fill="#fef3c7", outline="#e7e5e4", width=3 * s)
+    p.poly([(gx - 10 * s, gy - 56 * s), (gx, gy - 96 * s), (gx + 10 * s, gy - 56 * s)], fill="#fef3c7")
+    # ervas
+    for k, (x, y, a) in enumerate(((300, 70, -.6), (330, 110, -.2), (270, 60, -1.0))):
+        x, y = x * s, y * s
+        p.line([(x, y + 60 * s), (x + math.sin(a) * 30 * s, y)], "#15803d", 6 * s)
+        p.ellipse(x + math.sin(a) * 30 * s - 20 * s, y - 14 * s, x + math.sin(a) * 30 * s + 20 * s, y + 14 * s, fill="green")
     return p.done()

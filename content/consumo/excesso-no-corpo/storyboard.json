@@ -525,6 +525,19 @@
             "y": 1330,
             "at": 0.6,
             "enter": "fade"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Próximo: como escolher no mercado",
+              "bg": "paper",
+              "icon": "check",
+              "size": 34
+            },
+            "y": 1225,
+            "at": "@descrição",
+            "enter": "pop",
+            "sfx": "pop"
           }
         ]
       }

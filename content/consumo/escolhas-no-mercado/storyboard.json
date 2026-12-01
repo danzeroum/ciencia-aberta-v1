@@ -1,0 +1,608 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "escolhas-no-mercado",
+  "aspect_ratio": "9:16",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "act": "macro_open",
+      "duration_sec": 9,
+      "narration": "Você já sabe achar a lupa e o que o excesso faz no corpo. Agora, a parte prática: escolher melhor no mercado, sem neura e sem culpa.",
+      "on_screen_text": "Na prática: escolhendo no mercado",
+      "visual_type": "metaphor",
+      "visual_prompt": "Checklist da série: Parte 1 e Parte 2 marcadas, Parte 3 sendo marcada; gôndola ao fundo.",
+      "scientific_guardrail": "Tom de autonomia, não de proibição ou culpa.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "shelf",
+            "params": {
+              "dim": 0.6,
+              "seed": 12
+            },
+            "y": 1050,
+            "opacity": 0.3,
+            "at": 0,
+            "enter": "fade",
+            "z": 0
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Parte 3 · série da Lupa",
+              "bg": "paper",
+              "size": 34
+            },
+            "y": 440,
+            "at": 0.2,
+            "enter": "pop"
+          },
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "Achar a lupa",
+              "checked": true
+            },
+            "y": 680,
+            "at": "@lupa",
+            "enter": "slide_left",
+            "sfx": "ding"
+          },
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "Entender o corpo",
+              "checked": true
+            },
+            "y": 860,
+            "at": "@corpo",
+            "enter": "slide_left",
+            "sfx": "ding"
+          },
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "Escolher melhor"
+            },
+            "y": 1040,
+            "at": "@prática",
+            "enter": "slide_left",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "Escolher melhor",
+              "checked": true
+            },
+            "y": 1040,
+            "at": "@escolher",
+            "enter": "fade",
+            "enter_dur": 0.25,
+            "sfx": "ding"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "sem neura, sem culpa",
+              "bg": "green",
+              "fg": "paper",
+              "size": 40
+            },
+            "y": 1300,
+            "at": "@neura",
+            "enter": "pop",
+            "sfx": "pop"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 2,
+      "act": "micro_phenomenon",
+      "duration_sec": 12,
+      "narration": "Primeiro: compare produtos parecidos. Dois pacotes de biscoito: um com alerta para três nutrientes, outro para um só. Na dúvida, fica com o que tem menos alerta.",
+      "on_screen_text": "1. Compare produtos parecidos",
+      "visual_type": "metaphor",
+      "visual_prompt": "Dois pacotes genéricos de biscoito lado a lado, um com lupa de três nutrientes e outro com lupa de um; o segundo é destacado.",
+      "scientific_guardrail": "Não dizer que o produto com menos alerta é 'saudável'; é só a comparação mais favorável. Sem marcas.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "package",
+            "params": {
+              "color": "red",
+              "label": "BISCOITO",
+              "seed": 21
+            },
+            "x": 290,
+            "y": 900,
+            "scale": 0.75,
+            "at": "@pacotes",
+            "enter": "slide_right",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "lupa_alto_em",
+            "params": {
+              "width": 240
+            },
+            "x": 290,
+            "y": 1060,
+            "at": "@três",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "package",
+            "params": {
+              "color": "blue",
+              "label": "BISCOITO",
+              "seed": 22
+            },
+            "x": 790,
+            "y": 900,
+            "scale": 0.75,
+            "at": "@pacotes+0.15",
+            "enter": "slide_left",
+            "motion": [
+              {
+                "at": "@menos",
+                "scale": 0.85,
+                "dur": 0.4,
+                "ease": "back"
+              }
+            ]
+          },
+          {
+            "figure": "lupa_alto_em",
+            "params": {
+              "width": 240,
+              "nutrients": [
+                "SÓDIO"
+              ]
+            },
+            "x": 790,
+            "y": 1020,
+            "at": "@outro",
+            "enter": "pop",
+            "sfx": "pop",
+            "motion": [
+              {
+                "at": "@menos",
+                "scale": 1.13,
+                "y": 1040,
+                "dur": 0.4,
+                "ease": "back"
+              }
+            ]
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "menos alerta",
+              "bg": "green",
+              "fg": "paper",
+              "icon": "check",
+              "size": 40
+            },
+            "x": 790,
+            "y": 1380,
+            "at": "@menos",
+            "enter": "pop",
+            "sfx": "ding"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 3,
+      "act": "micro_phenomenon",
+      "duration_sec": 9,
+      "narration": "Segundo: palavras como fit ou natural chamam atenção, mas não contam a história toda. Quem conta é a lupa e a lista de ingredientes.",
+      "on_screen_text": "2. Frase bonita não apaga a lupa",
+      "visual_type": "metaphor",
+      "visual_prompt": "Embalagem genérica com selos de propaganda 'FIT!' e 'NATURAL'; a lupa continua lá; cartão de ingredientes aparece.",
+      "scientific_guardrail": "Não afirmar que alegações reguladas são falsas; a mensagem é 'leia a lupa e os ingredientes'. Sem marcas.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "package",
+            "params": {
+              "color": "green",
+              "label": "BARRINHA",
+              "seed": 31
+            },
+            "x": 360,
+            "y": 930,
+            "scale": 0.9,
+            "at": 0.2,
+            "enter": "slide_up",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "starburst",
+            "params": {
+              "text": "FIT!",
+              "fill": "yellow",
+              "fg": "green"
+            },
+            "x": 560,
+            "y": 620,
+            "scale": 0.7,
+            "at": "@fit",
+            "enter": "pop",
+            "sfx": "pop",
+            "loop": "wiggle"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "NATURAL",
+              "bg": "paper",
+              "fg": "green",
+              "size": 40
+            },
+            "x": 360,
+            "y": 760,
+            "at": "@natural",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "lupa_alto_em",
+            "params": {
+              "width": 260,
+              "nutrients": [
+                "AÇÚCAR ADICIONADO",
+                "GORDURA SATURADA"
+              ]
+            },
+            "x": 360,
+            "y": 1110,
+            "at": "@toda",
+            "enter": "pop",
+            "motion": [
+              {
+                "at": "@lupa",
+                "scale": 1.15,
+                "dur": 0.4,
+                "ease": "back"
+              }
+            ]
+          },
+          {
+            "figure": "ingredients_card",
+            "params": {
+              "items": [
+                "Açúcar",
+                "Xarope de glicose",
+                "Aveia",
+                "Gordura vegetal",
+                "Aromatizante"
+              ],
+              "highlight_first": true,
+              "width": 460
+            },
+            "x": 800,
+            "y": 960,
+            "scale": 0.85,
+            "at": "@ingredientes",
+            "enter": "slide_left",
+            "sfx": "whoosh"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 4,
+      "act": "micro_phenomenon",
+      "duration_sec": 12,
+      "narration": "Terceiro, a regra de ouro do Guia Alimentar: prefira comida de verdade e preparações feitas em casa aos ultraprocessados. Arroz, feijão, legumes, frutas, ovos.",
+      "on_screen_text": "3. A regra de ouro",
+      "visual_type": "real_world",
+      "visual_prompt": "Prato de arroz, feijão e salada; panela no fogo; frutas e ovo surgindo ao redor.",
+      "scientific_guardrail": "Sem demonizar quem não cozinha todo dia; mostrar como preferência, não obrigação.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Regra de ouro · Guia Alimentar",
+              "bg": "yellow",
+              "size": 38
+            },
+            "y": 440,
+            "at": "@regra",
+            "enter": "pop",
+            "sfx": "ding"
+          },
+          {
+            "figure": "pan",
+            "params": {},
+            "y": 700,
+            "scale": 0.85,
+            "at": "@casa",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "plate_food",
+            "params": {},
+            "y": 1080,
+            "scale": 0.95,
+            "at": "@Arroz",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "fruit",
+            "params": {
+              "kind": "apple"
+            },
+            "x": 170,
+            "y": 1250,
+            "at": "@frutas",
+            "enter": "pop",
+            "sfx": "pop",
+            "loop": "float"
+          },
+          {
+            "figure": "fruit",
+            "params": {
+              "kind": "orange"
+            },
+            "x": 900,
+            "y": 1260,
+            "at": "@frutas+0.15",
+            "enter": "pop",
+            "loop": "float"
+          },
+          {
+            "figure": "fruit",
+            "params": {
+              "kind": "banana"
+            },
+            "x": 180,
+            "y": 930,
+            "at": "@frutas+0.3",
+            "enter": "pop",
+            "loop": "float"
+          },
+          {
+            "figure": "egg",
+            "params": {},
+            "x": 900,
+            "y": 930,
+            "at": "@ovos",
+            "enter": "pop",
+            "sfx": "pop",
+            "loop": "float"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 5,
+      "act": "micro_phenomenon",
+      "duration_sec": 9,
+      "narration": "E trocas simples ajudam: água no lugar de bebida adoçada. Alho, cebola e ervas no lugar de tanto sal e tempero pronto.",
+      "on_screen_text": "Trocas simples",
+      "visual_type": "metaphor",
+      "visual_prompt": "Duas trocas lado a lado: copo de bebida doce → copo d'água; sal e tempero pronto → alho, cebola e ervas.",
+      "scientific_guardrail": "Não dizer que sal é proibido: a recomendação é usar pouco.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "soda_glass",
+            "params": {},
+            "x": 230,
+            "y": 720,
+            "scale": 0.7,
+            "at": "@água",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "arrow",
+            "params": {
+              "direction": "right",
+              "length": 160
+            },
+            "x": 540,
+            "y": 720,
+            "at": "@água+0.2",
+            "enter": "fade"
+          },
+          {
+            "figure": "water_glass",
+            "params": {},
+            "x": 850,
+            "y": 720,
+            "scale": 0.7,
+            "at": "@água+0.35",
+            "enter": "pop",
+            "sfx": "ding"
+          },
+          {
+            "figure": "nutrient_icon",
+            "params": {
+              "kind": "salt",
+              "label": "tempero\npronto"
+            },
+            "x": 230,
+            "y": 1160,
+            "scale": 0.7,
+            "at": "@alho",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "arrow",
+            "params": {
+              "direction": "right",
+              "length": 160
+            },
+            "x": 540,
+            "y": 1130,
+            "at": "@alho+0.2",
+            "enter": "fade"
+          },
+          {
+            "figure": "seasonings",
+            "params": {},
+            "x": 850,
+            "y": 1130,
+            "scale": 0.75,
+            "at": "@ervas",
+            "enter": "pop",
+            "sfx": "ding"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 6,
+      "act": "macro_close",
+      "duration_sec": 12,
+      "narration": "Recapitulando a série: achar a lupa, entender o corpo, escolher melhor. Ninguém precisa ser perfeito. Cada escolha conta, e conhecimento é isso: ferramenta na sua mão.",
+      "on_screen_text": "Cada escolha conta",
+      "visual_type": "metaphor",
+      "visual_prompt": "Os três passos da série marcados; coração; selo 'ferramenta na sua mão'.",
+      "scientific_guardrail": "Mensagem de autonomia; nada de perfeccionismo ou culpa.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "Achar a lupa",
+              "checked": true
+            },
+            "y": 620,
+            "at": "@achar",
+            "enter": "slide_left",
+            "sfx": "ding"
+          },
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "Entender o corpo",
+              "checked": true
+            },
+            "y": 800,
+            "at": "@entender",
+            "enter": "slide_left",
+            "sfx": "ding"
+          },
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "Escolher melhor",
+              "checked": true
+            },
+            "y": 980,
+            "at": "@escolher",
+            "enter": "slide_left",
+            "sfx": "ding"
+          },
+          {
+            "figure": "heart",
+            "params": {
+              "color": "pink"
+            },
+            "x": 540,
+            "y": 1230,
+            "scale": 0.6,
+            "at": "@conta",
+            "enter": "pop",
+            "loop": "pulse",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "conhecimento = ferramenta",
+              "bg": "yellow",
+              "size": 40
+            },
+            "y": 1420,
+            "at": "@ferramenta",
+            "enter": "pop",
+            "sfx": "ding"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 7,
+      "act": "macro_close",
+      "duration_sec": 7,
+      "narration": "As dicas vêm do Guia Alimentar para a População Brasileira, do Ministério da Saúde. O link está na descrição.",
+      "on_screen_text": "Fonte",
+      "visual_type": "text_overlay",
+      "visual_prompt": "Cartão do Guia Alimentar, chamada para a descrição e aviso de conteúdo educativo.",
+      "scientific_guardrail": "Citar a fonte como publicada; aviso de conteúdo educativo.",
+      "visual_spec": {
+        "headline": false,
+        "layers": [
+          {
+            "figure": "text",
+            "params": {
+              "text": "Fonte oficial",
+              "size": 72
+            },
+            "y": 420,
+            "at": 0.15,
+            "enter": "slide_down"
+          },
+          {
+            "figure": "doc_card",
+            "params": {
+              "title": "Guia Alimentar",
+              "subtitle": "Ministério da Saúde · 2014"
+            },
+            "y": 700,
+            "at": "@Guia",
+            "enter": "slide_left",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "link na descrição"
+            },
+            "y": 930,
+            "at": "@link",
+            "enter": "pop",
+            "sfx": "ding"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Série completa: Partes 1, 2 e 3",
+              "bg": "paper",
+              "icon": "check",
+              "size": 34
+            },
+            "y": 1120,
+            "at": "@descrição",
+            "enter": "pop"
+          },
+          {
+            "figure": "text",
+            "params": {
+              "text": "Conteúdo educativo. Não substitui orientação de profissional de saúde.",
+              "size": 30,
+              "weight": "semibold",
+              "color": "#cbd5e1",
+              "max_width": 820
+            },
+            "y": 1330,
+            "at": 0.6,
+            "enter": "fade"
+          }
+        ]
+      }
+    }
+  ]
+}
