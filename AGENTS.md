@@ -23,7 +23,8 @@ Duas "portas de entrada", um único motor:
 | `content/<area>/<slug>/` | Um episódio = `meta.json` + `script.md` + `storyboard.json` |
 | `src/review/validate.py` | Validador (schema + regras cruzadas). Roda no CI |
 | `src/web/build.py` | Gera vitrine estática mínima em `dist/` |
-| `src/pipeline/`, `src/media/`, `src/security/` | Reservados (só README com o contrato esperado) |
+| `src/media/animatic.py` | Storyboard → vídeo-rascunho + `legendas.srt` + kit de produção manual (saída em `out/`) |
+| `src/pipeline/`, `src/security/` | Reservados (só README com o contrato esperado) |
 
 ## 3. Comandos
 ```bash
@@ -31,6 +32,7 @@ pip install -r requirements.txt
 python src/review/validate.py          # valida todo content/
 python -m pytest -q                    # testes do validador
 python src/web/build.py --include-drafts   # gera dist/index.html
+python src/media/animatic.py content/<area>/<slug>   # animatic em out/ (precisa de ffmpeg)
 ```
 **Toda mudança em `content/`, `schemas/` ou `src/review/` precisa passar nos dois primeiros comandos.**
 
@@ -42,9 +44,10 @@ python src/web/build.py --include-drafts   # gera dist/index.html
 5. **Metáfora pode simplificar, nunca ensinar o mecanismo errado.** Cada cena tem `scientific_guardrail`. Prompts visuais: metáforas ou cenas reais, nunca diagramas/equações gerados por IA.
 6. **Consumo: categorias, não marcas.** Não citar marca/produto específico como negativo na v1 (risco jurídico).
 7. **Sem segredos no Git.** Chaves só por variável de ambiente (`.env`, ignorado). Veja `.env.example`.
-8. **Mídia pesada fora do Git.** Vídeo/áudio/imagens finais vão para storage externo; no repo fica só o que gera a mídia (roteiro, storyboard, prompts). Ver ADR 0002.
-9. **Pastas:** área e slug em minúsculas, sem acento, `[a-z0-9-]`. `id` = nome da pasta; `area` = pasta-pai.
-10. **Português do Brasil** em conteúdo e documentação; código e chaves JSON em inglês.
+8. **Primeiro à mão, depois automação.** Não construir gerador completo de vídeo antes de 3–5 vídeos validados com público; o animatic é o limite da v1.
+9. **Mídia pesada fora do Git.** Vídeo/áudio/imagens finais vão para storage externo; no repo fica só o que gera a mídia (roteiro, storyboard, prompts). Ver ADR 0002.
+10. **Pastas:** área e slug em minúsculas, sem acento, `[a-z0-9-]`. `id` = nome da pasta; `area` = pasta-pai.
+11. **Português do Brasil** em conteúdo e documentação; código e chaves JSON em inglês.
 
 ## 5. Como criar um episódio novo
 1. Copie a pasta de um episódio existente para `content/<area>/<slug>/`.

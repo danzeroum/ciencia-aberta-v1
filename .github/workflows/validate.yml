@@ -11,14 +11,15 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-dejavu-core
       - run: pip install -r requirements.txt
       - name: Validar episódios (schema + travas de publicação)
         run: python src/review/validate.py
-      - name: Testes do validador
+      - name: Testes (validador + animatic)
         run: python -m pytest -q
       - name: Build da vitrine
         run: python src/web/build.py
