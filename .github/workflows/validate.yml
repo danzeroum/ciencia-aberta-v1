@@ -1,0 +1,24 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Validar episódios (schema + travas de publicação)
+        run: python src/review/validate.py
+      - name: Testes do validador
+        run: python -m pytest -q
+      - name: Build da vitrine
+        run: python src/web/build.py

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "id": "lupa-rotulagem-frontal",
+  "title": "A lupa preta do rótulo: o radar que o marketing não controla",
+  "area": "consumo",
+  "source": {
+    "work_type": "norma_regulatoria",
+    "work_title": "RDC nº 429/2020 e Instrução Normativa nº 75/2020 (rotulagem nutricional de alimentos embalados)",
+    "author": "Agência Nacional de Vigilância Sanitária (Anvisa)",
+    "institution": "Anvisa / Ministério da Saúde",
+    "year": 2020,
+    "source_url": "https://antigo.anvisa.gov.br/documents/10181/3882585/IN+75_2020_.pdf/7d74fe2d-e187-4136-9fa2-36a8dcfc0f8f",
+    "doi": null,
+    "verified": false
+  },
+  "pedagogy": {
+    "macro_hook": "A lupa preta 'ALTO EM' na frente da embalagem conta em 3 segundos o que a propaganda prefere esconder.",
+    "micro_metaphor": "Radar de velocidade: não diz se o carro é bom, só avisa quem passou do limite. Sem multa não quer dizer motorista exemplar.",
+    "macro_impact": "Com a lupa na frente e o primeiro ingrediente atrás, qualquer pessoa compara produtos em 10 segundos no mercado.",
+    "target_duration_sec": 90
+  },
+  "review": {
+    "status": "draft",
+    "reviewers": [],
+    "history": [
+      { "date": "2026-12-01", "status": "draft", "note": "Piloto da porta do bolso criado para testar o mesmo formato fora de teses." }
+    ]
+  },
+  "fact_check": [
+    {
+      "claim": "A lupa frontal sinaliza 'ALTO EM' açúcar adicionado, gordura saturada e/ou sódio (só esses três).",
+      "evidence": "RDC 429/2020 e IN 75/2020 (Anvisa). 'Contém lactose' NÃO faz parte da lupa; segue norma própria.",
+      "status": "pending"
+    },
+    {
+      "claim": "Os limites são calculados por 100 g (sólidos) ou 100 mL (líquidos).",
+      "evidence": "IN 75/2020, Anexo XV.",
+      "status": "pending"
+    },
+    {
+      "claim": "Limite de sódio: 600 mg/100 g (sólidos) e 300 mg/100 mL (líquidos).",
+      "evidence": "IN 75/2020, Anexo XV (valor visto em fonte secundária: material FEA/Unicamp). Conferir no texto oficial.",
+      "status": "pending"
+    },
+    {
+      "claim": "A lista de ingredientes vem em ordem decrescente de quantidade.",
+      "evidence": "TODO: citar a norma vigente de rotulagem geral de alimentos embalados (Anvisa) e o artigo exato.",
+      "status": "pending"
+    }
+  ],
+  "production": {
+    "ai_generated_media": true,
+    "captions_required": true
+  },
+  "created_at": "2026-12-01T14:00:00-03:00",
+  "updated_at": "2026-12-01T14:00:00-03:00"
+}

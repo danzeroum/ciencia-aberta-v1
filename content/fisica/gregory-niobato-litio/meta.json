@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "id": "gregory-niobato-litio",
+  "title": "Um fóton por vez: as comportas de luz da tese do Doutor Cria",
+  "area": "fisica",
+  "source": {
+    "work_type": "tese_doutorado",
+    "work_title": "Modeling and design of electro-optical switches for multiplexing heralded single-photon sources in integrated lithium niobate (TODO: confirmar título oficial no repositório da Unicamp)",
+    "author": "Gregory Alexandre Ferreira",
+    "institution": "Instituto de Física Gleb Wataghin (IFGW), Universidade Estadual de Campinas (Unicamp)",
+    "year": 2026,
+    "source_url": "https://repositorio.unicamp.br/TODO-inserir-link-apos-deposito",
+    "doi": null,
+    "verified": false
+  },
+  "pedagogy": {
+    "macro_hook": "Uma lâmpada solta trilhões de fótons por segundo. E se você precisasse de um só, exatamente na hora em que pedisse?",
+    "micro_metaphor": "Pescaria com sino: várias linhas (fontes) que raramente fisgam; quando um sino toca (detecção que anuncia o par), uma comporta rapidíssima (chave eletro-óptica de niobato de lítio) manda aquele peixe para uma única cesta.",
+    "macro_impact": "Chaves rápidas e de baixa perda permitem juntar várias fontes probabilísticas numa fonte quase sob demanda de fótons únicos, um ingrediente de computação e comunicação quânticas com luz.",
+    "target_duration_sec": 120
+  },
+  "review": {
+    "status": "draft",
+    "reviewers": [],
+    "history": [
+      {
+        "date": "2026-12-01",
+        "status": "draft",
+        "note": "Piloto reescrito: versão anterior associava a tese a 'internet rápida e celular esquentando', o que não corresponde ao tema da tese (fontes de fótons únicos)."
+      }
+    ]
+  },
+  "consent": {
+    "author_contacted": false,
+    "author_consent": null,
+    "image_use": "illustration_only",
+    "notes": "Contatar o autor antes de qualquer publicação. Convidar para validar o roteiro e, se quiser, gravar a narração ou aparecer com foto autorizada. Citar Heliópolis e o apelido 'Doutor Cria' só com o aval dele."
+  },
+  "fact_check": [
+    {
+      "claim": "Título da tese (versão em inglês citada pela imprensa).",
+      "evidence": "https://www.metropoles.com/sao-paulo/dr-cria-e-o-novo-doutor-em-fisica-pela-unicamp-16-mil-assistiram-defesa — confirmar no repositório da Unicamp após o depósito.",
+      "status": "pending"
+    },
+    {
+      "claim": "Doutorado em Física pela Unicamp (IFGW), defesa aprovada em 30/11/2026, com ~16 mil pessoas assistindo ao vivo.",
+      "evidence": "https://www.band.com.br/nacional/sp/fisico-da-unicamp-viraliza-ao-unir-estetica-cria-e-doutorado ; https://ac24horas.com/2026/11/30/doutor-cria-gregory-alexandre-ferreira-tem-tese-aprovada-na-unicamp/",
+      "status": "pending"
+    },
+    {
+      "claim": "O autor nasceu e cresceu em Heliópolis (São Paulo).",
+      "evidence": "Imprensa (portalpopmais, Band). Confirmar diretamente com o autor.",
+      "status": "pending"
+    },
+    {
+      "claim": "Fontes de fótons únicos 'anunciados' (heralded) geram pares de forma probabilística; detectar um fóton anuncia a presença do outro.",
+      "evidence": "TODO: citar capítulo de introdução da tese ou revisão (ex.: Meyer-Scott, Silberhorn & Migdall, Rev. Sci. Instrum. 2020) — conferir referência.",
+      "status": "pending"
+    },
+    {
+      "claim": "Multiplexar várias fontes com chaves rápidas aumenta a probabilidade de entregar um fóton num dado instante.",
+      "evidence": "TODO: mesma referência acima / capítulo da tese.",
+      "status": "pending"
+    },
+    {
+      "claim": "No niobato de lítio, um campo elétrico altera o índice de refração (efeito eletro-óptico), o que permite chavear a luz.",
+      "evidence": "TODO: referência de livro-texto de óptica (efeito Pockels) ou capítulo da tese.",
+      "status": "pending"
+    },
+    {
+      "claim": "O trabalho do autor foi de modelagem e projeto (não necessariamente fabricação) das chaves.",
+      "evidence": "Inferido do título ('Modeling and design'). Confirmar com o autor antes de afirmar qualquer coisa sobre experimentos.",
+      "status": "pending"
+    }
+  ],
+  "production": {
+    "ai_generated_media": true,
+    "captions_required": true
+  },
+  "created_at": "2026-12-01T10:52:00-03:00",
+  "updated_at": "2026-12-01T14:00:00-03:00"
+}

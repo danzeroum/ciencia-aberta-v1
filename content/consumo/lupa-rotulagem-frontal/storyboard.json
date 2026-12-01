@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "lupa-rotulagem-frontal",
+  "aspect_ratio": "9:16",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "act": "macro_open",
+      "duration_sec": 12,
+      "narration": "Sabe aquela lupa preta na frente da embalagem, escrito ALTO EM? Ela não é enfeite. É regra da Anvisa, e em três segundos ela te conta o que a propaganda prefere esconder.",
+      "on_screen_text": "Essa lupa não é enfeite",
+      "visual_type": "real_world",
+      "visual_prompt": "Hand picking up a generic unbranded snack package in a Brazilian supermarket aisle, close-up on a black magnifying-glass warning label area left blank for later overlay, vertical 9:16",
+      "scientific_guardrail": "Nenhuma marca real visível. O texto da lupa entra depois como overlay fiel ao modelo oficial, nunca gerado por IA."
+    },
+    {
+      "scene_number": 2,
+      "act": "micro_phenomenon",
+      "duration_sec": 16,
+      "narration": "A lupa aparece quando o produto passa de um limite em três coisas: açúcar adicionado, gordura saturada ou sódio. O limite é sempre contado por cem gramas ou cem mililitros, então dá pra comparar produtos diferentes.",
+      "on_screen_text": "Açúcar adicionado · Gordura saturada · Sódio",
+      "visual_type": "text_overlay",
+      "visual_prompt": "Clean flat background with three large icons (sugar cube, fat drop, salt shaker) appearing one by one, space for bold text, vertical 9:16",
+      "scientific_guardrail": "Só esses três nutrientes. Não incluir lactose, glúten ou calorias na lupa. Não exibir números de limite sem conferência no Anexo XV."
+    },
+    {
+      "scene_number": 3,
+      "act": "micro_phenomenon",
+      "duration_sec": 16,
+      "narration": "Pensa num radar de velocidade. Ele não diz se o carro é bom ou ruim; só avisa quem passou do limite. A lupa é o radar do rótulo: avisa o excesso, mas não diz que o resto é saudável.",
+      "on_screen_text": "A lupa é um radar de excesso",
+      "visual_type": "metaphor",
+      "visual_prompt": "Illustrated city avenue with a speed camera flashing at one speeding car while other cars pass, playful editorial style, vertical 9:16",
+      "scientific_guardrail": "Reforçar que ausência de alerta não é selo de saudável."
+    },
+    {
+      "scene_number": 4,
+      "act": "micro_phenomenon",
+      "duration_sec": 14,
+      "narration": "Por isso, sem lupa não quer dizer saudável. Vira a embalagem: a lista de ingredientes vem em ordem, do que tem mais para o que tem menos.",
+      "on_screen_text": "1º ingrediente = o que tem mais",
+      "visual_type": "real_world",
+      "visual_prompt": "Hands turning a generic unbranded package to reveal the ingredient list on the back, soft focus on the first line, vertical 9:16",
+      "scientific_guardrail": "Não usar lista de ingredientes de produto real identificável."
+    },
+    {
+      "scene_number": 5,
+      "act": "macro_close",
+      "duration_sec": 16,
+      "narration": "Na próxima ida ao mercado, faz o teste: lupa na frente, primeiro ingrediente atrás. Em dez segundos você já sabe mais do que a propaganda te contou.",
+      "on_screen_text": "Teste dos 10 segundos",
+      "visual_type": "real_world",
+      "visual_prompt": "Young person in a neighborhood market comparing two generic packages side by side, confident smile, natural light, vertical 9:16",
+      "scientific_guardrail": "Não demonizar alimento específico; foco em comparar, não em proibir."
+    },
+    {
+      "scene_number": 6,
+      "act": "macro_close",
+      "duration_sec": 12,
+      "narration": "As regras estão na RDC 429 e na Instrução Normativa 75, de 2020, da Anvisa. O link está na descrição.",
+      "on_screen_text": "Fonte: Anvisa · RDC 429/2020 · IN 75/2020",
+      "visual_type": "text_overlay",
+      "visual_prompt": "Minimal dark green background with space for source citation text, review badge and AI-disclosure line, vertical 9:16",
+      "scientific_guardrail": "Citar a norma exatamente como publicada; mostrar selo de revisão e aviso de IA."
+    }
+  ]
+}

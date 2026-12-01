@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "gregory-niobato-litio",
+  "aspect_ratio": "9:16",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "act": "macro_open",
+      "duration_sec": 12,
+      "narration": "Uma lâmpada comum solta uma quantidade absurda de partículas de luz, os fótons, a cada segundo. Agora imagina precisar de um fóton só, um único, exatamente na hora em que você pedir.",
+      "on_screen_text": "E se você precisasse de UM fóton só?",
+      "visual_type": "real_world",
+      "visual_prompt": "Close-up of an ordinary incandescent light bulb glowing in a simple Brazilian kitchen at night, warm light, then slow zoom into the glow, cinematic, vertical 9:16",
+      "scientific_guardrail": "Não desenhar fótons como bolinhas saindo da lâmpada em quantidade contável; a ideia é 'incontáveis'."
+    },
+    {
+      "scene_number": 2,
+      "act": "macro_open",
+      "duration_sec": 13,
+      "narration": "Parece capricho, mas é a base de tecnologias quânticas: computadores de um tipo novo e comunicações em que qualquer tentativa de espionagem deixa rastro. Elas precisam de luz servida uma porção por vez.",
+      "on_screen_text": "Tecnologia quântica: luz em porções",
+      "visual_type": "metaphor",
+      "visual_prompt": "Stylized illustration of a dark counter where single glowing droplets of light are served one at a time into a small glass, minimalist, elegant, vertical 9:16",
+      "scientific_guardrail": "Não mostrar computador quântico como PC comum nem prometer que ele substitui o celular; não exibir cadeados com números ou 'códigos' inventados."
+    },
+    {
+      "scene_number": 3,
+      "act": "micro_phenomenon",
+      "duration_sec": 18,
+      "narration": "O problema: as fontes que produzem esses fótons isolados funcionam como uma pescaria. Você joga a linha e, na maioria das tentativas, não vem nada. De vez em quando vem um peixe, e não dá pra saber antes quando.",
+      "on_screen_text": "A fonte é como pescaria: sorte",
+      "visual_type": "metaphor",
+      "visual_prompt": "A lone fisherman on a calm river at dawn casting a line that glows faintly, most casts come back empty, soft illustrated style, vertical 9:16",
+      "scientific_guardrail": "Deixar claro que é aleatório (probabilístico), não que a fonte está quebrada."
+    },
+    {
+      "scene_number": 4,
+      "act": "micro_phenomenon",
+      "duration_sec": 17,
+      "narration": "Só que essas fontes têm um truque. Os fótons nascem em pares. Quando um detector pega um deles, é como um sino tocando: tem peixe na linha. Você fica sabendo que o par dele está ali, pronto pra uso.",
+      "on_screen_text": "Um avisa, o outro é usado",
+      "visual_type": "metaphor",
+      "visual_prompt": "Two glowing twin fish caught together on one line; one triggers a small brass bell that rings with a visible soft wave, the other stays ready in the water, illustrated style, vertical 9:16",
+      "scientific_guardrail": "O fóton detectado é consumido para dar o aviso; só o par segue adiante. Não sugerir que os dois são usados."
+    },
+    {
+      "scene_number": 5,
+      "act": "micro_phenomenon",
+      "duration_sec": 18,
+      "narration": "Então a ideia é colocar várias linhas de pesca ao mesmo tempo. Sempre que um sino toca, uma comporta rapidíssima desvia aquele fóton para uma única saída. Assim, a chance de ter um fóton na hora certa sobe muito.",
+      "on_screen_text": "Várias fontes + comporta = fóton na hora",
+      "visual_type": "metaphor",
+      "visual_prompt": "Top-down illustration of many parallel fishing lines feeding small water channels; when one bell rings, a fast gate flips and routes that channel into a single central basket, clean infographic-free style, vertical 9:16",
+      "scientific_guardrail": "A chance aumenta, mas não vira 100%. Não mostrar a cesta sempre cheia."
+    },
+    {
+      "scene_number": 6,
+      "act": "micro_phenomenon",
+      "duration_sec": 15,
+      "narration": "Essa comporta precisa ser rápida e não pode perder luz. Aí entra o niobato de lítio: um cristal em que um pequeno sinal elétrico muda o caminho da luz lá dentro.",
+      "on_screen_text": "Niobato de lítio: a comporta de luz",
+      "visual_type": "metaphor",
+      "visual_prompt": "Minimalist 3D render of a transparent crystal slab with a thin glowing light path; a tiny golden electric pulse touches the side and the light smoothly switches to a second path, vertical 9:16",
+      "scientific_guardrail": "O cristal não cria nem detecta fótons; ele apenas desvia o caminho da luz quando recebe tensão elétrica."
+    },
+    {
+      "scene_number": 7,
+      "act": "macro_close",
+      "duration_sec": 15,
+      "narration": "Foi isso que o Gregory Alexandre Ferreira, o Doutor Cria, estudou no doutorado em Física na Unicamp: modelar e projetar essas comportas de luz em chips de niobato de lítio.",
+      "on_screen_text": "Tese de doutorado · Unicamp · 2026",
+      "visual_type": "text_overlay",
+      "visual_prompt": "Clean dark background with a tiny glowing photonic chip at the bottom, generous space for title text and a slot for an AUTHORIZED photo of the author, vertical 9:16",
+      "scientific_guardrail": "Nunca gerar o rosto do autor por IA. Usar só foto autorizada ou nenhuma. Não dizer que ele fabricou o chip."
+    },
+    {
+      "scene_number": 8,
+      "act": "macro_close",
+      "duration_sec": 12,
+      "narration": "Cria de Heliópolis, doutor em Física. O link da tese original está na descrição, porque ciência também é coisa nossa.",
+      "on_screen_text": "Tese original no link",
+      "visual_type": "text_overlay",
+      "visual_prompt": "Bold white typography over a deep blue background with subtle light trails, review badge area at the top and an AI-disclosure line at the bottom, vertical 9:16",
+      "scientific_guardrail": "Mostrar o selo de revisão atual e o aviso de uso de IA na imagem."
+    }
+  ]
+}

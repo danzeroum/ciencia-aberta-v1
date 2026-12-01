@@ -1,0 +1,8 @@
+# Revisores por área (docs/fluxo-revisao.md). Substitua pelos usuários/times reais do GitHub.
+# Regra mais específica vence (a última que casa).
+
+*                         @danzeroum
+/schemas/                 @danzeroum
+/src/review/              @danzeroum
+# /content/fisica/        @org/revisores-fisica
+# /content/consumo/       @org/revisores-nutricao
