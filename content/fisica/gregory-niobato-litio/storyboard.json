@@ -20,8 +20,8 @@
       "narration": "Parece capricho, mas é a base de tecnologias quânticas: computadores de um tipo novo e comunicações em que qualquer tentativa de espionagem deixa rastro. Elas precisam de luz servida uma porção por vez.",
       "on_screen_text": "Tecnologia quântica: luz em porções",
       "visual_type": "metaphor",
-      "visual_prompt": "Stylized illustration of a dark counter where single glowing droplets of light are served one at a time into a small glass, minimalist, elegant, vertical 9:16",
-      "scientific_guardrail": "Não mostrar computador quântico como PC comum nem prometer que ele substitui o celular; não exibir cadeados com números ou 'códigos' inventados."
+      "visual_prompt": "[CLIPE 1 · 8s] Vertical 9:16, 8 seconds, no text, no numbers, no logos, no diagrams. Dark background with a few thin glass channels. At first, chaotic bursts of cyan light pulses flood through the channels in every direction, far too many to count. Gradually the flow organizes into a single central channel where small individual cyan pulses travel one at a time, almost evenly spaced but with an occasional empty gap. Elegant, minimalist, soft glow, slow camera push-in.",
+      "scientific_guardrail": "Não mostrar computador quântico como PC comum nem prometer que ele substitui o celular; não exibir cadeados com números ou 'códigos' inventados. Clipe 1: a saída não pode virar um trem de pulsos perfeito e ritmado; manter lacunas ocasionais (a fonte continua probabilística)."
     },
     {
       "scene_number": 3,
@@ -50,18 +50,94 @@
       "narration": "Então a ideia é colocar várias linhas de pesca ao mesmo tempo. Sempre que um sino toca, uma comporta rapidíssima desvia aquele fóton para uma única saída. Assim, a chance de ter um fóton na hora certa sobe muito.",
       "on_screen_text": "Várias fontes + comporta = fóton na hora",
       "visual_type": "metaphor",
-      "visual_prompt": "Top-down illustration of many parallel fishing lines feeding small water channels; when one bell rings, a fast gate flips and routes that channel into a single central basket, clean infographic-free style, vertical 9:16",
-      "scientific_guardrail": "A chance aumenta, mas não vira 100%. Não mostrar a cesta sempre cheia."
+      "visual_prompt": "[CLIPE 2 · 8s] Vertical 9:16, 8 seconds, top-down view, no text, no numbers, no logos, no diagrams. Three translucent parallel channels; cyan light pulses appear in them at random moments, and most moments are empty. In one channel a pair of twin pulses appears: one twin flies into a small golden bell-shaped sensor and is absorbed, disappearing as the bell rings with a soft visible wave; immediately a crystalline gate flips and steers the other twin into a single central output channel. Further along, the output channel still shows an occasional empty slot. Clean, elegant, soft glow.",
+      "scientific_guardrail": "A chance aumenta, mas não vira 100%. Não mostrar a cesta sempre cheia. Clipe 2: o fóton que toca o sino é absorvido (some) e só o irmão é desviado; a saída central tem lacunas, não recebe um fóton a cada instante."
     },
     {
       "scene_number": 6,
       "act": "micro_phenomenon",
       "duration_sec": 15,
-      "narration": "Essa comporta precisa ser rápida e não pode perder luz. Aí entra o niobato de lítio: um cristal em que um pequeno sinal elétrico muda o caminho da luz lá dentro.",
+      "narration": "Essa comporta precisa ser rápida e não pode perder luz. Aí entra o niobato de lítio. Dentro do cristal, o caminho da luz se divide em dois, como um Y, e um pequeno sinal elétrico escolhe por onde ela segue.",
       "on_screen_text": "Niobato de lítio: a comporta de luz",
       "visual_type": "metaphor",
-      "visual_prompt": "Minimalist 3D render of a transparent crystal slab with a thin glowing light path; a tiny golden electric pulse touches the side and the light smoothly switches to a second path, vertical 9:16",
-      "scientific_guardrail": "O cristal não cria nem detecta fótons; ele apenas desvia o caminho da luz quando recebe tensão elétrica."
+      "visual_prompt": "Figuras por código, sem IA (ADR 0004): canal de luz em Y (y_junction) e cristal de niobato de lítio em perspectiva com canal em Y e eletrodos dourados (ln_chip); quando o sinal elétrico chega, os eletrodos acendem e a luz troca de ramo.",
+      "scientific_guardrail": "O cristal não cria nem detecta fótons; ele apenas desvia o caminho da luz quando recebe tensão elétrica. O Y é uma simplificação de 'dois caminhos possíveis': não afirmar que o dispositivo da tese tem exatamente esse desenho.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "y_junction",
+            "params": {
+              "active": "none"
+            },
+            "y": 1000,
+            "scale": 1.1,
+            "at": 0.3,
+            "enter": "fade",
+            "exit_at": "@niobato",
+            "loop": "float"
+          },
+          {
+            "figure": "ln_chip",
+            "params": {
+              "state": "idle"
+            },
+            "y": 1000,
+            "scale": 1.4,
+            "at": "@niobato",
+            "enter": "pop",
+            "sfx": "whoosh",
+            "exit_at": "@caminho"
+          },
+          {
+            "figure": "ln_chip",
+            "params": {
+              "state": "off"
+            },
+            "y": 1000,
+            "scale": 1.4,
+            "at": "@caminho",
+            "enter": "fade",
+            "exit_at": "@eletrico"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "um caminho que vira dois",
+              "bg": "sky",
+              "fg": "ink",
+              "size": 38
+            },
+            "y": 1380,
+            "at": "@Y",
+            "enter": "pop",
+            "exit_at": "@eletrico"
+          },
+          {
+            "figure": "ln_chip",
+            "params": {
+              "state": "on"
+            },
+            "y": 1000,
+            "scale": 1.4,
+            "at": "@eletrico",
+            "enter": "flash",
+            "sfx": "click"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "sinal elétrico escolhe o lado",
+              "bg": "yellow",
+              "fg": "ink",
+              "size": 38
+            },
+            "y": 1380,
+            "at": "@eletrico+0.3",
+            "enter": "pop",
+            "sfx": "ding"
+          }
+        ]
+      }
     },
     {
       "scene_number": 7,

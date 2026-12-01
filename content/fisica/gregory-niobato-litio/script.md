@@ -21,7 +21,7 @@
 
 **[Cena 5 · 18s]** Então a ideia é colocar várias linhas de pesca ao mesmo tempo. Sempre que um sino toca, uma comporta rapidíssima desvia aquele fóton para uma única saída. Assim, a chance de ter um fóton na hora certa sobe muito.
 
-**[Cena 6 · 15s]** Essa comporta precisa ser rápida e não pode perder luz. Aí entra o niobato de lítio: um cristal em que um pequeno sinal elétrico muda o caminho da luz lá dentro.
+**[Cena 6 · 15s]** Essa comporta precisa ser rápida e não pode perder luz. Aí entra o niobato de lítio. Dentro do cristal, o caminho da luz se divide em dois, como um Y, e um pequeno sinal elétrico escolhe por onde ela segue.
 
 ## Ato 3 — Macro de volta: a tese e o impacto (93–120s)
 
