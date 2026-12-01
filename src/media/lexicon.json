@@ -1,0 +1,13 @@
+{
+  "_doc": "Pronúncia para a voz sintética. Chave = palavra exatamente como aparece na narração (sensível a maiúsculas); valor = como a voz deve ler. Vale para todos os episódios. Acrescente aqui sempre que a voz errar uma palavra.",
+  "RDC": "erre dê cê",
+  "429": "quatrocentos e vinte e nove",
+  "75": "setenta e cinco",
+  "2020": "dois mil e vinte",
+  "2026": "dois mil e vinte e seis",
+  "ALTO": "alto",
+  "EM": "em",
+  "DOI": "dói",
+  "PIX": "pix",
+  "mL": "mililitros"
+}

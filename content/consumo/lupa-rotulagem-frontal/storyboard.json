@@ -6,62 +6,583 @@
     {
       "scene_number": 1,
       "act": "macro_open",
-      "duration_sec": 12,
+      "duration_sec": 11,
       "narration": "Sabe aquela lupa preta na frente da embalagem, escrito ALTO EM? Ela não é enfeite. É regra da Anvisa, e em três segundos ela te conta o que a propaganda prefere esconder.",
       "on_screen_text": "Essa lupa não é enfeite",
       "visual_type": "real_world",
       "visual_prompt": "Hand picking up a generic unbranded snack package in a Brazilian supermarket aisle, close-up on a black magnifying-glass warning label area left blank for later overlay, vertical 9:16",
-      "scientific_guardrail": "Nenhuma marca real visível. O texto da lupa entra depois como overlay fiel ao modelo oficial, nunca gerado por IA."
+      "scientific_guardrail": "Nenhuma marca real visível. O texto da lupa entra depois como overlay fiel ao modelo oficial, nunca gerado por IA.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "shelf",
+            "params": {
+              "dim": 0.5
+            },
+            "y": 930,
+            "opacity": 0.35,
+            "at": 0,
+            "enter": "fade",
+            "z": 0
+          },
+          {
+            "figure": "package",
+            "params": {
+              "color": "orange",
+              "label": "SALGADINHO"
+            },
+            "y": 960,
+            "scale": 1.05,
+            "at": 0.15,
+            "enter": "slide_up",
+            "sfx": "whoosh",
+            "loop": "float",
+            "motion": [
+              {
+                "at": "@enfeite",
+                "scale": 1.1,
+                "dur": 0.6,
+                "ease": "back"
+              }
+            ]
+          },
+          {
+            "figure": "starburst",
+            "params": {
+              "text": "SUPER\nCROCANTE!"
+            },
+            "x": 815,
+            "y": 720,
+            "scale": 0.75,
+            "at": 0.9,
+            "enter": "pop",
+            "sfx": "pop",
+            "loop": "wiggle"
+          },
+          {
+            "figure": "lupa_alto_em",
+            "params": {
+              "nutrients": [
+                "GORDURA SATURADA",
+                "SÓDIO"
+              ],
+              "width": 300
+            },
+            "y": 1135,
+            "at": "@lupa",
+            "enter": "pop",
+            "sfx": "pop",
+            "motion": [
+              {
+                "at": "@esconder",
+                "scale": 1.3,
+                "dur": 0.45,
+                "ease": "back"
+              }
+            ]
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Regra da Anvisa",
+              "icon": "check"
+            },
+            "y": 430,
+            "at": "@Anvisa",
+            "enter": "pop",
+            "sfx": "ding"
+          }
+        ]
+      }
     },
     {
       "scene_number": 2,
       "act": "micro_phenomenon",
-      "duration_sec": 16,
+      "duration_sec": 14,
       "narration": "A lupa aparece quando o produto passa de um limite em três coisas: açúcar adicionado, gordura saturada ou sódio. O limite é sempre contado por cem gramas ou cem mililitros, então dá pra comparar produtos diferentes.",
-      "on_screen_text": "Açúcar adicionado · Gordura saturada · Sódio",
+      "on_screen_text": "A lupa vigia só 3 coisas",
       "visual_type": "text_overlay",
       "visual_prompt": "Clean flat background with three large icons (sugar cube, fat drop, salt shaker) appearing one by one, space for bold text, vertical 9:16",
-      "scientific_guardrail": "Só esses três nutrientes. Não incluir lactose, glúten ou calorias na lupa. Não exibir números de limite sem conferência no Anexo XV."
+      "scientific_guardrail": "Só esses três nutrientes. Não incluir lactose, glúten ou calorias na lupa. Não exibir números de limite sem conferência no Anexo XV.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "lupa_alto_em",
+            "params": {
+              "width": 380
+            },
+            "y": 660,
+            "at": 0.3,
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@cem-0.4"
+          },
+          {
+            "figure": "nutrient_icon",
+            "params": {
+              "kind": "sugar"
+            },
+            "x": 200,
+            "y": 1110,
+            "scale": 0.95,
+            "at": "@açúcar",
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@cem-0.3"
+          },
+          {
+            "figure": "nutrient_icon",
+            "params": {
+              "kind": "fat"
+            },
+            "x": 540,
+            "y": 1110,
+            "scale": 0.95,
+            "at": "@gordura",
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@cem-0.3"
+          },
+          {
+            "figure": "nutrient_icon",
+            "params": {
+              "kind": "salt"
+            },
+            "x": 880,
+            "y": 1090,
+            "scale": 0.95,
+            "at": "@sódio",
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@cem-0.3"
+          },
+          {
+            "figure": "per100",
+            "params": {},
+            "y": 880,
+            "at": "@cem",
+            "enter": "pop",
+            "sfx": "pop",
+            "motion": [
+              {
+                "at": "@comparar",
+                "y": 600,
+                "scale": 0.82,
+                "dur": 0.5,
+                "ease": "out"
+              }
+            ]
+          },
+          {
+            "figure": "package",
+            "params": {
+              "color": "purple",
+              "label": "BISCOITO",
+              "seed": 5
+            },
+            "x": 330,
+            "y": 1170,
+            "scale": 0.5,
+            "at": "@comparar",
+            "enter": "slide_right",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "package",
+            "params": {
+              "color": "blue",
+              "label": "BISCOITO",
+              "seed": 9
+            },
+            "x": 760,
+            "y": 1140,
+            "scale": 0.72,
+            "at": "@comparar+0.15",
+            "enter": "slide_left"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "mesma régua para todos",
+              "bg": "paper",
+              "size": 38
+            },
+            "y": 1440,
+            "at": "@produtos",
+            "enter": "pop"
+          }
+        ]
+      }
     },
     {
       "scene_number": 3,
       "act": "micro_phenomenon",
-      "duration_sec": 16,
+      "duration_sec": 13,
       "narration": "Pensa num radar de velocidade. Ele não diz se o carro é bom ou ruim; só avisa quem passou do limite. A lupa é o radar do rótulo: avisa o excesso, mas não diz que o resto é saudável.",
       "on_screen_text": "A lupa é um radar de excesso",
       "visual_type": "metaphor",
       "visual_prompt": "Illustrated city avenue with a speed camera flashing at one speeding car while other cars pass, playful editorial style, vertical 9:16",
-      "scientific_guardrail": "Reforçar que ausência de alerta não é selo de saudável."
+      "scientific_guardrail": "Reforçar que ausência de alerta não é selo de saudável.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "road",
+            "params": {},
+            "y": 1190,
+            "at": 0,
+            "enter": "fade",
+            "z": 0
+          },
+          {
+            "figure": "speed_camera",
+            "params": {
+              "height": 560
+            },
+            "x": 860,
+            "y": 880,
+            "at": "@radar",
+            "enter": "slide_up",
+            "sfx": "whoosh",
+            "exit_at": "@lupa",
+            "z": 2
+          },
+          {
+            "figure": "car",
+            "params": {
+              "color": "blue"
+            },
+            "x": -260,
+            "y": 1135,
+            "at": "@carro",
+            "enter": "none",
+            "z": 3,
+            "motion": [
+              {
+                "at": "@carro",
+                "x": 1360,
+                "dur": 4.2,
+                "ease": "linear"
+              }
+            ]
+          },
+          {
+            "figure": "car",
+            "params": {
+              "color": "red"
+            },
+            "x": -260,
+            "y": 1225,
+            "at": "@limite-1.0",
+            "enter": "none",
+            "sfx": "whoosh",
+            "z": 4,
+            "motion": [
+              {
+                "at": "@limite-1.0",
+                "x": 1400,
+                "dur": 1.4,
+                "ease": "linear"
+              }
+            ]
+          },
+          {
+            "figure": "flash",
+            "params": {},
+            "x": 830,
+            "y": 800,
+            "at": "@limite-0.1",
+            "enter": "flash",
+            "sfx": "click",
+            "z": 5
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "passou do limite",
+              "bg": "red",
+              "fg": "paper",
+              "icon": "warn"
+            },
+            "y": 470,
+            "at": "@limite+0.1",
+            "enter": "pop",
+            "exit_at": "@lupa-0.2"
+          },
+          {
+            "figure": "lupa_alto_em",
+            "params": {
+              "width": 300
+            },
+            "x": 840,
+            "y": 760,
+            "at": "@lupa",
+            "enter": "pop",
+            "sfx": "pop",
+            "loop": "pulse",
+            "z": 2
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "sem alerta não é saudável",
+              "bg": "paper",
+              "icon": "neq",
+              "size": 40
+            },
+            "y": 470,
+            "at": "@saudável-0.4",
+            "enter": "pop",
+            "sfx": "pop"
+          }
+        ]
+      }
     },
     {
       "scene_number": 4,
       "act": "micro_phenomenon",
-      "duration_sec": 14,
+      "duration_sec": 9,
       "narration": "Por isso, sem lupa não quer dizer saudável. Vira a embalagem: a lista de ingredientes vem em ordem, do que tem mais para o que tem menos.",
       "on_screen_text": "1º ingrediente = o que tem mais",
       "visual_type": "real_world",
       "visual_prompt": "Hands turning a generic unbranded package to reveal the ingredient list on the back, soft focus on the first line, vertical 9:16",
-      "scientific_guardrail": "Não usar lista de ingredientes de produto real identificável."
+      "scientific_guardrail": "Não usar lista de ingredientes de produto real identificável.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "package",
+            "params": {
+              "color": "teal",
+              "label": "LANCHINHO",
+              "seed": 11
+            },
+            "y": 980,
+            "at": 0.15,
+            "enter": "slide_up",
+            "sfx": "whoosh",
+            "exit_at": "@Vira+0.25",
+            "motion": [
+              {
+                "at": "@Vira",
+                "sx": 0,
+                "dur": 0.25,
+                "ease": "in_out"
+              }
+            ]
+          },
+          {
+            "figure": "bubble",
+            "params": {
+              "text": "Sem lupa = saudável?"
+            },
+            "x": 700,
+            "y": 560,
+            "at": 0.5,
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@Vira"
+          },
+          {
+            "figure": "package",
+            "params": {
+              "color": "teal",
+              "side": "back"
+            },
+            "y": 980,
+            "sx": 0,
+            "at": "@Vira+0.25",
+            "enter": "none",
+            "exit_at": "@lista",
+            "sfx": "whoosh",
+            "motion": [
+              {
+                "at": "@Vira+0.25",
+                "sx": 1,
+                "dur": 0.25,
+                "ease": "in_out"
+              }
+            ]
+          },
+          {
+            "figure": "ingredients_card",
+            "params": {},
+            "x": 620,
+            "y": 960,
+            "at": "@lista",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "order_bar",
+            "params": {
+              "height": 480
+            },
+            "x": 120,
+            "y": 980,
+            "at": "@ordem",
+            "enter": "slide_down"
+          },
+          {
+            "figure": "ingredients_card",
+            "params": {
+              "highlight_first": true
+            },
+            "x": 620,
+            "y": 960,
+            "at": "@mais",
+            "enter": "fade",
+            "enter_dur": 0.25,
+            "sfx": "ding"
+          }
+        ]
+      }
     },
     {
       "scene_number": 5,
       "act": "macro_close",
-      "duration_sec": 16,
+      "duration_sec": 10,
       "narration": "Na próxima ida ao mercado, faz o teste: lupa na frente, primeiro ingrediente atrás. Em dez segundos você já sabe mais do que a propaganda te contou.",
       "on_screen_text": "Teste dos 10 segundos",
       "visual_type": "real_world",
       "visual_prompt": "Young person in a neighborhood market comparing two generic packages side by side, confident smile, natural light, vertical 9:16",
-      "scientific_guardrail": "Não demonizar alimento específico; foco em comparar, não em proibir."
+      "scientific_guardrail": "Não demonizar alimento específico; foco em comparar, não em proibir.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "shelf",
+            "params": {
+              "dim": 0.6,
+              "seed": 4
+            },
+            "y": 1050,
+            "opacity": 0.3,
+            "at": 0,
+            "enter": "fade",
+            "z": 0
+          },
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "Lupa na frente"
+            },
+            "y": 620,
+            "at": "@teste",
+            "enter": "slide_left",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "Lupa na frente",
+              "checked": true
+            },
+            "y": 620,
+            "at": "@frente",
+            "enter": "fade",
+            "enter_dur": 0.2,
+            "sfx": "ding"
+          },
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "1º ingrediente atrás"
+            },
+            "y": 800,
+            "at": "@primeiro",
+            "enter": "slide_left",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "1º ingrediente atrás",
+              "checked": true
+            },
+            "y": 800,
+            "at": "@atrás",
+            "enter": "fade",
+            "enter_dur": 0.2,
+            "sfx": "ding"
+          },
+          {
+            "figure": "stopwatch",
+            "params": {
+              "label": "10 s"
+            },
+            "y": 1160,
+            "at": "@dez",
+            "enter": "pop",
+            "sfx": "pop",
+            "loop": "pulse"
+          }
+        ]
+      }
     },
     {
       "scene_number": 6,
       "act": "macro_close",
-      "duration_sec": 12,
+      "duration_sec": 10,
       "narration": "As regras estão na RDC 429 e na Instrução Normativa 75, de 2020, da Anvisa. O link está na descrição.",
       "on_screen_text": "Fonte: Anvisa · RDC 429/2020 · IN 75/2020",
       "visual_type": "text_overlay",
       "visual_prompt": "Minimal dark green background with space for source citation text, review badge and AI-disclosure line, vertical 9:16",
-      "scientific_guardrail": "Citar a norma exatamente como publicada; mostrar selo de revisão e aviso de IA."
+      "scientific_guardrail": "Citar a norma exatamente como publicada; mostrar selo de revisão e aviso de IA.",
+      "visual_spec": {
+        "headline": false,
+        "layers": [
+          {
+            "figure": "text",
+            "params": {
+              "text": "Fonte oficial",
+              "size": 72
+            },
+            "y": 420,
+            "at": 0.15,
+            "enter": "slide_down"
+          },
+          {
+            "figure": "doc_card",
+            "params": {
+              "title": "RDC 429/2020",
+              "subtitle": "Anvisa · rotulagem nutricional"
+            },
+            "y": 690,
+            "at": "@RDC",
+            "enter": "slide_left",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "doc_card",
+            "params": {
+              "title": "IN 75/2020",
+              "subtitle": "Anvisa · limites e modelo da lupa"
+            },
+            "y": 920,
+            "at": "@Instrução",
+            "enter": "slide_left",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "link na descrição"
+            },
+            "y": 1180,
+            "at": "@link",
+            "enter": "pop",
+            "sfx": "ding"
+          },
+          {
+            "figure": "arrow",
+            "params": {
+              "length": 180
+            },
+            "y": 1370,
+            "at": "@link+0.2",
+            "enter": "fade",
+            "loop": "float"
+          }
+        ]
+      }
     }
   ]
 }
