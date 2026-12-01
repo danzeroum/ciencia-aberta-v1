@@ -38,6 +38,7 @@ python src/media/video.py content/consumo/lupa-rotulagem-frontal      # vídeo f
 - `content/consumo/lupa-rotulagem-frontal/` — a lupa "ALTO EM" nos rótulos (Parte 1).
 - `content/consumo/excesso-no-corpo/` — o que o excesso de sódio, gordura saturada e açúcar faz no corpo (Parte 2).
 - `content/consumo/escolhas-no-mercado/` — na prática: como escolher melhor no mercado (Parte 3).
+- `content/consumo/disfarces-do-acucar/` — os outros nomes do açúcar e a tabela nutricional (Parte 4).
 
 ## Licenças
 - Código: MIT ([`LICENSE`](LICENSE)).

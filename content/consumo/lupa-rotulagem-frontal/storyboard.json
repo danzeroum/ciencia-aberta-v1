@@ -590,7 +590,7 @@
               "size": 34
             },
             "y": 1430,
-            "at": "@descrição",
+            "at": "@link+0.4",
             "enter": "pop",
             "sfx": "pop"
           }

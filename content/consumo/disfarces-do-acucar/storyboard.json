@@ -1,0 +1,489 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "disfarces-do-acucar",
+  "aspect_ratio": "9:16",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "act": "macro_open",
+      "duration_sec": 10,
+      "narration": "Na Parte 3, você viu que a lista de ingredientes conta a história. Só que o açúcar adora usar outros nomes. Hoje a gente vai desmascarar esses disfarces.",
+      "on_screen_text": "Os disfarces do açúcar",
+      "visual_type": "metaphor",
+      "visual_prompt": "Cartão de ingredientes; cubo de açúcar com máscara de disfarce surge.",
+      "scientific_guardrail": "Tom leve e investigativo; sem citar produtos ou marcas.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Parte 4 · série da Lupa",
+              "bg": "paper",
+              "size": 34
+            },
+            "y": 440,
+            "at": 0.2,
+            "enter": "pop"
+          },
+          {
+            "figure": "ingredients_card",
+            "params": {},
+            "y": 900,
+            "scale": 0.9,
+            "at": "@lista",
+            "enter": "slide_up",
+            "sfx": "whoosh",
+            "exit_at": "@nomes"
+          },
+          {
+            "figure": "masked_sugar",
+            "params": {},
+            "y": 920,
+            "scale": 1.3,
+            "at": "@nomes",
+            "enter": "pop",
+            "sfx": "pop",
+            "loop": "wiggle",
+            "motion": [
+              {
+                "at": "@desmascarar",
+                "scale": 1.5,
+                "dur": 0.4,
+                "ease": "back"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 2,
+      "act": "micro_phenomenon",
+      "duration_sec": 12,
+      "narration": "Xarope de glicose, xarope de milho, açúcar invertido, dextrose, frutose, mel, melado. Tudo isso entra como açúcar adicionado, mesmo sem a palavra açúcar no nome.",
+      "on_screen_text": "Outros nomes do açúcar",
+      "visual_type": "text_overlay",
+      "visual_prompt": "Etiquetas com os nomes surgindo uma a uma; no fim, todas apontam para 'açúcar adicionado'.",
+      "scientific_guardrail": "Listar só ingredientes que de fato contam como açúcar adicionado. Não incluir maltodextrina ou adoçantes.",
+      "visual_spec": {
+        "headline_y": 250,
+        "layers": [
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Xarope de glicose",
+              "bg": "paper",
+              "size": 38
+            },
+            "x": 230,
+            "y": 620,
+            "at": "@glicose",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Xarope de milho",
+              "bg": "paper",
+              "size": 38
+            },
+            "x": 850,
+            "y": 620,
+            "at": "@milho",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Açúcar invertido",
+              "bg": "paper",
+              "size": 38
+            },
+            "x": 230,
+            "y": 780,
+            "at": "@invertido",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Dextrose",
+              "bg": "paper",
+              "size": 38
+            },
+            "x": 850,
+            "y": 780,
+            "at": "@dextrose",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Frutose",
+              "bg": "paper",
+              "size": 38
+            },
+            "x": 230,
+            "y": 940,
+            "at": "@frutose",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Mel",
+              "bg": "paper",
+              "size": 38
+            },
+            "x": 850,
+            "y": 940,
+            "at": "@mel",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Melado",
+              "bg": "paper",
+              "size": 38
+            },
+            "x": 540,
+            "y": 1100,
+            "at": "@melado",
+            "enter": "pop",
+            "sfx": "pop"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "= açúcar adicionado",
+              "bg": "pink",
+              "fg": "paper",
+              "size": 44
+            },
+            "y": 1330,
+            "at": "@Tudo",
+            "enter": "pop",
+            "sfx": "ding"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 3,
+      "act": "micro_phenomenon",
+      "duration_sec": 12,
+      "narration": "E tem um truque comum: dividir o açúcar em vários tipos. Cada um aparece mais para o fim da lista, parecendo pouco. Mas somados, podem estar entre os ingredientes principais.",
+      "on_screen_text": "O truque: dividir para esconder",
+      "visual_type": "metaphor",
+      "visual_prompt": "Lista de ingredientes com quatro tipos de açúcar destacados; gráfico de barras mostra a soma superando o primeiro ingrediente.",
+      "scientific_guardrail": "Números do gráfico são ilustrativos e assim indicados na tela; não sugerir que todo produto faz isso.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "ingredients_card",
+            "params": {
+              "items": [
+                "Farinha de trigo",
+                "Gordura vegetal",
+                "Açúcar",
+                "Xarope de glicose",
+                "Açúcar invertido",
+                "Dextrose",
+                "Sal"
+              ],
+              "width": 600
+            },
+            "y": 860,
+            "scale": 0.95,
+            "at": "@dividir",
+            "enter": "slide_up",
+            "sfx": "whoosh",
+            "exit_at": "@somados-0.2"
+          },
+          {
+            "figure": "ingredients_card",
+            "params": {
+              "items": [
+                "Farinha de trigo",
+                "Gordura vegetal",
+                "Açúcar",
+                "Xarope de glicose",
+                "Açúcar invertido",
+                "Dextrose",
+                "Sal"
+              ],
+              "width": 600,
+              "highlight": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "highlight_color": "pink"
+            },
+            "y": 860,
+            "scale": 0.95,
+            "at": "@tipos",
+            "enter": "fade",
+            "enter_dur": 0.3,
+            "sfx": "pop",
+            "exit_at": "@somados-0.2"
+          },
+          {
+            "figure": "bars",
+            "params": {
+              "title": "Exemplo",
+              "note": "valores ilustrativos",
+              "items": [
+                {
+                  "label": "Farinha de trigo",
+                  "value": 30
+                },
+                {
+                  "label": "Gordura vegetal",
+                  "value": 20
+                },
+                {
+                  "label": "Açúcar",
+                  "value": 12
+                },
+                {
+                  "label": "Xarope de glicose",
+                  "value": 10
+                },
+                {
+                  "label": "Açúcar invertido",
+                  "value": 8
+                },
+                {
+                  "label": "Dextrose",
+                  "value": 6
+                }
+              ]
+            },
+            "y": 880,
+            "at": "@somados",
+            "enter": "pop",
+            "sfx": "pop",
+            "exit_at": "@principais-0.1"
+          },
+          {
+            "figure": "bars",
+            "params": {
+              "title": "Exemplo: açúcares somados",
+              "note": "valores ilustrativos",
+              "items": [
+                {
+                  "label": "Açúcares somados",
+                  "value": 36,
+                  "color": "pink"
+                },
+                {
+                  "label": "Farinha de trigo",
+                  "value": 30
+                },
+                {
+                  "label": "Gordura vegetal",
+                  "value": 20
+                }
+              ]
+            },
+            "y": 880,
+            "at": "@principais",
+            "enter": "fade",
+            "enter_dur": 0.35,
+            "sfx": "ding"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 4,
+      "act": "micro_phenomenon",
+      "duration_sec": 11,
+      "narration": "Para tirar a dúvida, vá na tabela nutricional. Pela regra nova, ela mostra a linha açúcares adicionados, e sempre com a coluna por cem gramas, pra você comparar.",
+      "on_screen_text": "Tire a dúvida na tabela",
+      "visual_type": "text_overlay",
+      "visual_prompt": "Tabela nutricional simplificada; destaque na linha 'açúcares adicionados' e na coluna de 100 g.",
+      "scientific_guardrail": "Valores ilustrativos e tabela simplificada, indicados na tela; não usar tabela de produto real.",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "nutrition_table",
+            "params": {},
+            "y": 930,
+            "scale": 0.95,
+            "at": "@tabela",
+            "enter": "slide_up",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "nutrition_table",
+            "params": {
+              "highlight_row": 3
+            },
+            "y": 930,
+            "scale": 0.95,
+            "at": "@adicionados",
+            "enter": "fade",
+            "enter_dur": 0.3,
+            "sfx": "pop"
+          },
+          {
+            "figure": "nutrition_table",
+            "params": {
+              "highlight_row": 3,
+              "highlight_col": true
+            },
+            "y": 930,
+            "scale": 0.95,
+            "at": "@cem",
+            "enter": "fade",
+            "enter_dur": 0.3,
+            "sfx": "ding"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 5,
+      "act": "macro_close",
+      "duration_sec": 12,
+      "narration": "Resumo: xarope, nomes como glicose, frutose e dextrose, mel ou melado na lista indicam açúcar. Confira a tabela. E a lupa segue sendo o atalho mais rápido.",
+      "on_screen_text": "Resumo de bolso",
+      "visual_type": "text_overlay",
+      "visual_prompt": "Checklist de três itens: nomes, tabela e lupa.",
+      "scientific_guardrail": "Não sugerir que todo ingrediente terminado em 'ose' é açúcar (ex.: celulose).",
+      "visual_spec": {
+        "layers": [
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "Nomes: xarope, glicose, mel...",
+              "checked": true,
+              "size": 44
+            },
+            "y": 640,
+            "at": "@Resumo",
+            "enter": "slide_left",
+            "sfx": "ding"
+          },
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "Tabela: açúcares adicionados",
+              "checked": true,
+              "size": 44
+            },
+            "y": 820,
+            "at": "@tabela",
+            "enter": "slide_left",
+            "sfx": "ding"
+          },
+          {
+            "figure": "check_item",
+            "params": {
+              "text": "Atalho: a lupa",
+              "checked": true,
+              "size": 44
+            },
+            "y": 1000,
+            "at": "@lupa",
+            "enter": "slide_left",
+            "sfx": "ding"
+          },
+          {
+            "figure": "lupa_alto_em",
+            "params": {
+              "width": 300,
+              "nutrients": [
+                "AÇÚCAR ADICIONADO"
+              ]
+            },
+            "y": 1260,
+            "at": "@atalho",
+            "enter": "pop",
+            "sfx": "pop",
+            "loop": "pulse"
+          }
+        ]
+      }
+    },
+    {
+      "scene_number": 6,
+      "act": "macro_close",
+      "duration_sec": 8,
+      "narration": "As regras estão na RDC 429 e na Instrução Normativa 75, da Anvisa. O link está na descrição.",
+      "on_screen_text": "Fonte",
+      "visual_type": "text_overlay",
+      "visual_prompt": "Cartões das normas da Anvisa e chamada para a descrição.",
+      "scientific_guardrail": "Citar as normas exatamente como publicadas.",
+      "visual_spec": {
+        "headline": false,
+        "layers": [
+          {
+            "figure": "text",
+            "params": {
+              "text": "Fonte oficial",
+              "size": 72
+            },
+            "y": 420,
+            "at": 0.15,
+            "enter": "slide_down"
+          },
+          {
+            "figure": "doc_card",
+            "params": {
+              "title": "RDC 429/2020",
+              "subtitle": "Anvisa · rotulagem nutricional"
+            },
+            "y": 690,
+            "at": "@RDC",
+            "enter": "slide_left",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "doc_card",
+            "params": {
+              "title": "IN 75/2020",
+              "subtitle": "Anvisa · tabela e lupa"
+            },
+            "y": 920,
+            "at": "@Instrução",
+            "enter": "slide_left",
+            "sfx": "whoosh"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "link na descrição"
+            },
+            "y": 1150,
+            "at": "@link",
+            "enter": "pop",
+            "sfx": "ding"
+          },
+          {
+            "figure": "chip",
+            "params": {
+              "text": "Série da Lupa: Partes 1 a 4",
+              "bg": "paper",
+              "icon": "check",
+              "size": 34
+            },
+            "y": 1330,
+            "at": "@link+0.4",
+            "enter": "pop"
+          }
+        ]
+      }
+    }
+  ]
+}

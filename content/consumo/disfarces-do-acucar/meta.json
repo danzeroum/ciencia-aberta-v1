@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "id": "disfarces-do-acucar",
+  "title": "Os disfarces do açúcar no rótulo",
+  "area": "consumo",
+  "source": {
+    "work_type": "norma_regulatoria",
+    "work_title": "RDC nº 429/2020 e Instrução Normativa nº 75/2020 (rotulagem nutricional de alimentos embalados)",
+    "author": "Agência Nacional de Vigilância Sanitária (Anvisa)",
+    "institution": "Anvisa / Ministério da Saúde",
+    "year": 2020,
+    "source_url": "https://antigo.anvisa.gov.br/documents/10181/3882585/%283%29IN_75_2020_COMP.pdf/e5a331f2-86db-4bc8-9f39-afb6c1d7e19f",
+    "doi": null,
+    "verified": false
+  },
+  "pedagogy": {
+    "macro_hook": "A lista de ingredientes conta a história, mas o açúcar adora usar outros nomes.",
+    "micro_metaphor": "O açúcar 'mascarado': vários nomes e vários tipos espalhados pela lista; somados, podem estar entre os ingredientes principais.",
+    "macro_impact": "Reconhecer os nomes do açúcar e conferir a linha 'açúcares adicionados' na tabela completa o kit de leitura do rótulo.",
+    "target_duration_sec": 66
+  },
+  "review": {
+    "status": "draft",
+    "reviewers": [],
+    "history": [
+      {
+        "date": "2026-12-01",
+        "status": "draft",
+        "note": "Parte 4 da série da Lupa (depois de escolhas-no-mercado)."
+      }
+    ]
+  },
+  "fact_check": [
+    {
+      "claim": "Xarope de glicose, xarope de milho, açúcar invertido, dextrose, frutose, mel e melado entram como açúcares adicionados quando adicionados ao produto.",
+      "evidence": "RDC 429/2020, definição de 'açúcares adicionados' (art. 3º). Conferir a redação exata e a lista de exemplos.",
+      "status": "pending"
+    },
+    {
+      "claim": "Ingredientes aparecem na lista em ordem decrescente de quantidade.",
+      "evidence": "RDC 727/2022 (rotulagem geral). Ver mesmo item em lupa-rotulagem-frontal.",
+      "status": "pending"
+    },
+    {
+      "claim": "Dividir o açúcar em vários tipos faz cada um aparecer mais para o fim da lista; somados, podem estar entre os ingredientes principais.",
+      "evidence": "TODO: citar estudo ou material oficial que descreva a prática (ex.: publicações do Idec ou artigos sobre rotulagem). O exemplo numérico do vídeo é ilustrativo.",
+      "status": "pending"
+    },
+    {
+      "claim": "Pela regra nova, a tabela nutricional declara açúcares totais e açúcares adicionados, com coluna obrigatória por 100 g ou 100 mL.",
+      "evidence": "RDC 429/2020 e IN 75/2020 (modelo de tabela). Conferir artigos.",
+      "status": "pending"
+    },
+    {
+      "claim": "A tabela mostrada é simplificada (sem coluna por porção e %VD) e os valores são ilustrativos.",
+      "evidence": "Decisão editorial; a figura traz o aviso 'valores ilustrativos'.",
+      "status": "pending"
+    }
+  ],
+  "production": {
+    "ai_generated_media": true,
+    "captions_required": true
+  },
+  "created_at": "2026-12-01T21:00:00-03:00",
+  "updated_at": "2026-12-01T21:00:00-03:00"
+}
