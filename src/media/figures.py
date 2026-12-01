@@ -624,3 +624,200 @@ def glow(color_: str = "purple", size: int = 700, strength: float = .35, **kw):
     arr[..., :3] = c
     arr[..., 3] = (a * 255).astype(np.uint8)
     return Image.fromarray(arr, "RGBA")
+
+
+# ======================= corpo humano (metáforas, não anatomia exata) =======================
+
+def _heart_pts(cx, cy, r, n=80):
+    pts = []
+    for k in range(n):
+        t = 2 * math.pi * k / n
+        x = 16 * math.sin(t) ** 3
+        y = -(13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))
+        pts.append((cx + x * r / 16, cy + y * r / 16))
+    return pts
+
+
+@figure("heart")
+def heart(size: int = 300, color_: str = "red", **kw):
+    """Coração estilizado (símbolo, não órgão anatômico)."""
+    c = kw.get("color", color_)
+    p = Pen(size, size)
+    r = size * 0.46
+    p.poly(_heart_pts(size / 2, size * 0.5, r), fill=c)
+    p.ellipse(size * .25, size * .22, size * .40, size * .38, fill="#ffffff66")
+    return p.done()
+
+
+@figure("artery")
+def artery(width: int = 940, height: int = 300, plaque: float = 0.0, seed: int = 2):
+    """Vaso sanguíneo em corte: paredes, sangue e células. plaque (0–1) estreita o caminho."""
+    p = Pen(width, height)
+    wall = height * 0.16
+    p.rrect(0, 0, width, height, height * .2, fill="#fda4af")
+    p.rect(0, wall, width, height - wall, fill="#7f1d1d")
+    lumen_top, lumen_bot = wall, height - wall
+    if plaque > 0:
+        depth = (lumen_bot - lumen_top) * 0.36 * plaque
+        for y0, sign in ((lumen_top, 1), (lumen_bot, -1)):
+            pts = []
+            for k in range(41):
+                x = width * (0.12 + 0.76 * k / 40)
+                bump = math.sin(math.pi * k / 40) ** 1.5
+                pts.append((x, y0 + sign * depth * bump))
+            pts += [(width * .88, y0), (width * .12, y0)]
+            p.poly(pts, fill="#fde047", outline="#ca8a04", width=3)
+    rnd = random.Random(seed)
+    mid, half = height / 2, (lumen_bot - lumen_top) / 2
+    for _ in range(int(width / 60)):
+        x = rnd.uniform(30, width - 30)
+        squeeze = (0.36 * plaque * math.sin(math.pi * min(1, max(0, (x / width - .12) / .76))) ** 1.5) if plaque else 0
+        lim = half * (1 - squeeze) - 24
+        y = mid + rnd.uniform(-max(4, lim), max(4, lim))
+        p.ellipse(x - 22, y - 14, x + 22, y + 14, fill="#ef4444", outline="#b91c1c", width=3)
+        p.ellipse(x - 9, y - 5, x + 9, y + 5, fill="#dc2626")
+    return p.done()
+
+
+@figure("gauge")
+def gauge(size: int = 420, label: str = "PRESSÃO"):
+    """Mostrador semicircular verde → amarelo → vermelho. Use com gauge_needle no mesmo x, y."""
+    p = Pen(size, size)
+    c, r = size / 2, size * 0.46
+    p.circle(c, c, r + 10, fill="paper")
+    for a0, a1, col in ((180, 240, "green"), (240, 300, "yellow"), (300, 360, "red")):
+        p.arc(c - r + 22, c - r + 22, c + r - 22, c + r - 22, a0, a1, col, 34)
+    p.rect(c - r - 12, c + 4, c + r + 12, c + r + 12, fill="#00000000")
+    p.text(c, c + r * .42, label, size * .085, fill="ink", weight="extrabold")
+    p.circle(c, c, size * .04, fill="ink")
+    return p.done()
+
+
+@figure("gauge_needle", shadow=False)
+def gauge_needle(length: int = 170):
+    """Ponteiro centrado no pivô: gire com 'rot' (−90 = esquerda, 0 = topo, 90 = direita)."""
+    s = int(length * 2 + 20)
+    p = Pen(s, s)
+    c = s / 2
+    p.poly([(c - 10, c), (c + 10, c), (c, c - length)], fill="ink")
+    p.circle(c, c, 18, fill="ink")
+    return p.done()
+
+
+@figure("water_drop")
+def water_drop(size: int = 120, color_: str = "sky", **kw):
+    c = kw.get("color", color_)
+    p = Pen(size, int(size * 1.3))
+    cx, cy, r = size / 2, size * .82, size * .4
+    p.circle(cx, cy, r, fill=c)
+    p.poly([(cx - r * .92, cy - r * .35), (cx, 4), (cx + r * .92, cy - r * .35)], fill=c)
+    p.ellipse(cx - r * .5, cy - r * .4, cx - r * .15, cy + r * .1, fill="#ffffffaa")
+    return p.done()
+
+
+@figure("tooth")
+def tooth(size: int = 300, cavity: bool = False):
+    """Dente molar estilizado; cavity=True mostra cárie."""
+    s = size / 300
+    p = Pen(size, int(size * 1.15))
+    pts = [(40, 60), (70, 20), (120, 40), (150, 30), (180, 40), (230, 20), (260, 60), (262, 150), (240, 200),
+           (225, 320), (200, 330), (180, 230), (150, 215), (120, 230), (100, 330), (75, 320), (60, 200), (38, 150)]
+    p.poly([(x * s, y * s) for x, y in pts], fill="paper", outline="#cbd5e1", width=6 * s)
+    p.ellipse(70 * s, 60 * s, 110 * s, 120 * s, fill="#e0f2fe")
+    if cavity:
+        p.poly([(x * s, y * s) for x, y in ((150, 45), (195, 60), (205, 105), (170, 125), (140, 95))], fill="#57534e")
+        p.ellipse(158 * s, 70 * s, 185 * s, 98 * s, fill="#292524")
+    return p.done()
+
+
+@figure("bacteria")
+def bacteria(size: int = 140, color_: str = "green", seed: int = 1, **kw):
+    """Bactéria simpática (personagem, não microscopia)."""
+    c = kw.get("color", color_)
+    p = Pen(size, size)
+    cx = cy = size / 2
+    rnd = random.Random(seed)
+    for k in range(10):
+        a = 2 * math.pi * k / 10 + rnd.uniform(-.2, .2)
+        p.line([(cx + math.cos(a) * size * .3, cy + math.sin(a) * size * .3),
+                (cx + math.cos(a) * size * .46, cy + math.sin(a) * size * .46)], c, size * .04)
+    p.circle(cx, cy, size * .33, fill=c)
+    for dx in (-1, 1):
+        p.circle(cx + dx * size * .12, cy - size * .05, size * .07, fill="paper")
+        p.circle(cx + dx * size * .12 + size * .02, cy - size * .04, size * .035, fill="ink")
+    p.arc(cx - size * .12, cy - size * .02, cx + size * .12, cy + size * .18, 20, 160, "ink", size * .03)
+    return p.done()
+
+
+@figure("soda_glass")
+def soda_glass(size: int = 300):
+    """Copo de bebida doce genérica (sem marca)."""
+    s = size / 300
+    p = Pen(size, int(size * 1.4))
+    top, bot = 70 * s, 400 * s
+    p.line([(200 * s, 10 * s), (165 * s, 140 * s)], "red", 16 * s)
+    p.poly([(40 * s, top), (260 * s, top), (235 * s, bot), (65 * s, bot)], fill="#e0f2fe", outline="paper", width=6 * s)
+    p.poly([(52 * s, 130 * s), (248 * s, 130 * s), (235 * s, bot - 6 * s), (65 * s, bot - 6 * s)], fill="#92400e")
+    p.rect(52 * s, 130 * s, 248 * s, 150 * s, fill="#fde68a")
+    rnd = random.Random(4)
+    for _ in range(14):
+        x, y = rnd.uniform(80, 220) * s, rnd.uniform(170, 380) * s
+        p.circle(x, y, rnd.uniform(4, 9) * s, outline="#fde68a", width=3 * s)
+    p.poly([(60 * s, top + 10 * s), (80 * s, top + 10 * s), (95 * s, bot - 20 * s), (82 * s, bot - 20 * s)], fill="#ffffff55")
+    return p.done()
+
+
+@figure("fat_jar")
+def fat_jar(level: float = 0.5, size: int = 300, label: str = "RESERVA"):
+    """Pote que enche: 'reserva de gordura' do corpo (metáfora)."""
+    s = size / 300
+    p = Pen(size, int(size * 1.25))
+    p.rrect(70 * s, 10 * s, 230 * s, 60 * s, 14 * s, fill="#94a3b8")
+    x0, y0, x1, y1 = 30 * s, 50 * s, 270 * s, 370 * s
+    p.rrect(x0, y0, x1, y1, 40 * s, fill="#e0f2fe", outline="paper", width=8 * s)
+    fill_top = y1 - 12 * s - (y1 - y0 - 30 * s) * max(0, min(1, level))
+    p.rrect(x0 + 12 * s, fill_top, x1 - 12 * s, y1 - 12 * s, 30 * s, fill="yellow")
+    p.rrect(70 * s, 170 * s, 230 * s, 230 * s, 14 * s, fill="paper")
+    p.text(150 * s, 200 * s, label, 30 * s, fill="ink", weight="extrabold")
+    return p.done()
+
+
+@figure("plate_food")
+def plate_food(size: int = 460):
+    """Prato de comida de verdade: arroz, feijão, salada e legumes."""
+    s = size / 460
+    p = Pen(size, size)
+    c = size / 2
+    p.circle(c, c, size * .48, fill="paper")
+    p.circle(c, c, size * .40, fill="#f1f5f9")
+    p.ellipse(110 * s, 110 * s, 250 * s, 240 * s, fill="#fefce8")
+    rnd = random.Random(8)
+    for _ in range(40):
+        x, y = rnd.uniform(125, 235) * s, rnd.uniform(125, 225) * s
+        p.ellipse(x - 7 * s, y - 3 * s, x + 7 * s, y + 3 * s, fill="#e7e5e4")
+    p.ellipse(220 * s, 120 * s, 350 * s, 250 * s, fill="#451a03")
+    for _ in range(30):
+        x, y = rnd.uniform(235, 335) * s, rnd.uniform(135, 235) * s
+        p.ellipse(x - 8 * s, y - 5 * s, x + 8 * s, y + 5 * s, fill="#78350f")
+    for _ in range(7):
+        x, y = rnd.uniform(130, 230) * s, rnd.uniform(260, 340) * s
+        p.ellipse(x - 34 * s, y - 18 * s, x + 34 * s, y + 18 * s, fill=rnd.choice(["#22c55e", "#16a34a", "#4ade80"]))
+    for k in range(5):
+        x, y = (255 + k * 16) * s, (275 + (k % 2) * 30) * s
+        p.circle(x, y, 18 * s, fill="orange")
+        p.circle(x, y, 7 * s, fill="#fdba74")
+    return p.done()
+
+
+@figure("body")
+def body(size: int = 520, color_: str = "#334155", **kw):
+    """Silhueta neutra e genérica (nunca uma pessoa real)."""
+    c = kw.get("color", color_)
+    s = size / 520
+    p = Pen(int(size * .8), size)
+    cx = size * .4
+    p.circle(cx, 80 * s, 66 * s, fill=c)
+    p.rrect(cx - 120 * s, 160 * s, cx + 120 * s, 470 * s, 90 * s, fill=c)
+    for dx in (-1, 1):
+        p.line([(cx + dx * 110 * s, 200 * s), (cx + dx * 165 * s, 400 * s)], c, 56 * s)
+    return p.done()
